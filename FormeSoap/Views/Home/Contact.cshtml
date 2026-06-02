@@ -1,0 +1,228 @@
+@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+<style>
+    .contact-container {
+        max-width: 1200px;
+        margin: 4rem auto 6rem auto;
+        padding: 0 2rem;
+    }
+
+    .contact-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .contact-header h1 {
+        font-family: var(--font-heading, 'Playfair Display', serif);
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .contact-header p {
+        color: #666;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .contact-layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4rem;
+    }
+
+    /* Left Column: Info & Map */
+    .contact-info {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .info-icon {
+        font-size: 1.5rem;
+        color: #d63384;
+        margin-top: 0.2rem;
+    }
+
+    .info-text h4 {
+        font-family: var(--font-heading, 'Playfair Display', serif);
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+
+    .info-text p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .map-placeholder {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background-color: #e0e0e0;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #777;
+        font-weight: 500;
+        margin-top: 3rem;
+        border: 1px dashed #bbb;
+    }
+
+    /* Right Column: Form */
+    .contact-form-container {
+        flex: 1;
+        min-width: 300px;
+        background: #fdfdfd;
+        padding: 3rem;
+        border: 1px solid #eaeaea;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    }
+
+    .contact-form-container h3 {
+        font-family: var(--font-heading, 'Playfair Display', serif);
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #555;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 1rem;
+        color: #333;
+        background-color: #fff;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #d63384;
+    }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .btn-submit {
+        background-color: #333;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        cursor: pointer;
+        width: 100%;
+        transition: background-color 0.3s ease;
+        text-transform: uppercase;
+    }
+
+    .btn-submit:hover {
+        background-color: #d63384;
+    }
+
+    @@media (max-width: 768px) {
+        .contact-layout {
+            gap: 2rem;
+        }
+        .contact-form-container {
+            padding: 2rem;
+        }
+    }
+</style>
+
+<div class="contact-container">
+    <div class="contact-header">
+        <h1>Liên hệ với chúng tôi</h1>
+        <p>Chúng tôi luôn sẵn sàng lắng nghe và trả lời mọi thắc mắc của bạn về sản phẩm, dịch vụ hay các khóa workshop.</p>
+    </div>
+
+    <div class="contact-layout">
+        <!-- Left Column: Info & Map -->
+        <div class="contact-info">
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="info-text">
+                    <h4>Địa chỉ</h4>
+                    <p>Lorem ipsum dolor sit amet, 123 Đường Số 1, Quận 1, TP. Hồ Chí Minh</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div class="info-text">
+                    <h4>Số điện thoại</h4>
+                    <p>+84 123 456 789<br>+84 987 654 321</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-text">
+                    <h4>Email</h4>
+                    <p>contact@loremipsum.com<br>support@loremipsum.com</p>
+                </div>
+            </div>
+
+            <div class="map-placeholder">
+                Google Maps Placeholder
+            </div>
+        </div>
+
+        <!-- Right Column: Form -->
+        <div class="contact-form-container">
+            <h3>Gửi tin nhắn cho chúng tôi</h3>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="fullName">Họ và tên</label>
+                    <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Nhập họ và tên của bạn" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Nhập địa chỉ email" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Tiêu đề</label>
+                    <input type="text" id="subject" name="subject" class="form-control" placeholder="Bạn cần hỗ trợ vấn đề gì?" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Nội dung tin nhắn</label>
+                    <textarea id="message" name="message" class="form-control" placeholder="Nhập chi tiết nội dung tin nhắn của bạn..." required></textarea>
+                </div>
+                
+                <button type="button" class="btn-submit" onclick="alert('Tính năng gửi tin nhắn đang được hoàn thiện!')">Gửi tin nhắn</button>
+            </form>
+        </div>
+    </div>
+</div>

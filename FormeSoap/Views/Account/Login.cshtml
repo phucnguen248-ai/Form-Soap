@@ -1,0 +1,36 @@
+@model FormeSoap.Models.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div style="padding: 4rem 2rem; max-width: 500px; margin: 0 auto;">
+    <h2 class="section-title">ĐĂNG NHẬP</h2>
+
+    <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem;">
+        <div asp-validation-summary="ModelOnly" style="color: red; font-size: 0.9rem;"></div>
+
+        <div>
+            <label asp-for="Email" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+            <input asp-for="Email" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
+            <span asp-validation-for="Email" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+
+        <div>
+            <label asp-for="Password" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Mật khẩu</label>
+            <input asp-for="Password" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
+            <span asp-validation-for="Password" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <input asp-for="RememberMe" type="checkbox" />
+            <label asp-for="RememberMe" style="font-weight: 500;">Ghi nhớ đăng nhập</label>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">ĐĂNG NHẬP</button>
+        
+        <div style="text-align: center; margin-top: 1rem;">
+            <a asp-action="Register" style="color: #666; text-decoration: underline;">Chưa có tài khoản? Đăng ký ngay</a>
+        </div>
+    </form>
+</div>

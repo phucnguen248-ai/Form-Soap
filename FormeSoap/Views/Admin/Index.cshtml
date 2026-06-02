@@ -1,0 +1,73 @@
+@model FormeSoap.Models.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <h2 style="font-family: var(--font-heading); margin-bottom: 2rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">Admin Dashboard</h2>
+
+    <!-- Navigation Buttons -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;">
+        <a href="/Admin/Categories" class="btn-primary" style="background: #333; color: white; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 4px;">Quản lý Danh Mục</a>
+        <a href="/Admin/Products" class="btn-primary" style="background: #333; color: white; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 4px;">Quản lý Sản Phẩm</a>
+        <a href="/AdminOrders" class="btn-primary" style="background: #d63384; color: white; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 4px; font-weight: bold;">Quản lý Đơn Hàng</a>
+        <a href="/AdminWorkshops" class="btn-primary" style="background: #007bff; color: white; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 4px; font-weight: bold;">Quản lý Workshop</a>
+        <a href="/AdminWorkshopBookings" class="btn-primary" style="background: #17a2b8; color: white; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 4px; font-weight: bold;">Quản lý Đặt chỗ WS</a>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <div style="background: #fdfdfd; border: 1px solid #eaeaea; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h4 style="color: #666; margin-bottom: 0.5rem; font-weight: 500;">Tổng Sản Phẩm</h4>
+            <div style="font-size: 2.5rem; font-weight: 700; color: #333;">@Model.TotalProducts</div>
+        </div>
+        <div style="background: #fdfdfd; border: 1px solid #eaeaea; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h4 style="color: #666; margin-bottom: 0.5rem; font-weight: 500;">Tổng Đơn Hàng</h4>
+            <div style="font-size: 2.5rem; font-weight: 700; color: #333;">@Model.TotalOrders</div>
+        </div>
+        <div style="background: #fdfdfd; border: 1px solid #eaeaea; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h4 style="color: #666; margin-bottom: 0.5rem; font-weight: 500;">Doanh Thu (Hoàn thành)</h4>
+            <div style="font-size: 2.5rem; font-weight: 700; color: #d63384;">@Model.TotalRevenue.ToString("N0") đ</div>
+        </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <h3 style="font-family: var(--font-heading); margin-bottom: 1.5rem;">5 Đơn Hàng Gần Nhất</h3>
+    @if (Model.RecentOrders != null && Model.RecentOrders.Any())
+    {
+        <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+            <thead style="background: #f5f5f5;">
+                <tr style="text-align: left; color: #333;">
+                    <th style="padding: 1rem;">Mã ĐH</th>
+                    <th style="padding: 1rem;">Khách hàng</th>
+                    <th style="padding: 1rem;">Ngày đặt</th>
+                    <th style="padding: 1rem;">Tổng tiền</th>
+                    <th style="padding: 1rem; text-align: center;">Trạng thái</th>
+                    <th style="padding: 1rem; text-align: center;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.RecentOrders)
+                {
+                    <tr style="border-bottom: 1px solid #eaeaea;">
+                        <td style="padding: 1rem; font-weight: 500;">#@order.Id</td>
+                        <td style="padding: 1rem;">@order.CustomerName</td>
+                        <td style="padding: 1rem; color: #555;">@order.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td style="padding: 1rem; font-weight: bold; color: #d63384;">@order.TotalAmount.ToString("N0") đ</td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <span style="background: #e8f5e9; color: #2e7d32; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">@order.Status</span>
+                        </td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <a href="/AdminOrders/Details/@order.Id" style="color: #0066cc; text-decoration: none; font-size: 0.95rem;">Xem</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p style="color: #666;">Chưa có đơn hàng nào.</p>
+    }
+</div>

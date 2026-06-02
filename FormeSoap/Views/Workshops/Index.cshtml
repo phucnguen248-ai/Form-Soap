@@ -1,0 +1,44 @@
+@model IEnumerable<FormeSoap.Models.Workshop>
+
+@{
+    ViewData["Title"] = "Đăng kí Workshop";
+}
+
+<div style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; text-align: center;">
+    <h1 style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 3rem; margin-bottom: 1rem; color: #333;">WORKSHOP</h1>
+    <p style="color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto 4rem auto;">Khám phá các khóa học làm xà phòng thủ công, tự tay sáng tạo những sản phẩm thiên nhiên mang đậm dấu ấn cá nhân của bạn.</p>
+
+    @if (TempData["Error"] != null)
+    {
+        <div style="background: #ffebee; color: #c62828; padding: 1rem; margin-bottom: 2rem; border-radius: 4px; border: 1px solid #ffcdd2; text-align: left;">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 3rem;">
+        @foreach (var item in Model)
+        {
+            <div style="background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; transition: transform 0.3s ease; text-align: left; display: flex; flex-direction: column;">
+                <a href="/Workshops/Details/@item.Id" style="display: block; overflow: hidden;">
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=400&auto=format&fit=crop" : item.ImageUrl)" alt="@item.Name" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+                </a>
+                <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 1.5rem; margin-bottom: 0.5rem;">
+                        <a href="/Workshops/Details/@item.Id" style="color: #333; text-decoration: none;">@item.Name</a>
+                    </h3>
+                    <div style="color: #d63384; font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem;">
+                        @(item.Price.HasValue && item.Price.Value > 0 ? item.Price.Value.ToString("N0") + " đ" : "Miễn phí")
+                    </div>
+                    <p style="color: #666; margin-bottom: 1.5rem; line-height: 1.5; flex-grow: 1;">
+                        @(item.Description != null && item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)
+                    </p>
+                    <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #eee; padding-top: 1rem; margin-bottom: 1.5rem; color: #555; font-size: 0.9rem;">
+                        <span><i class="fa-regular fa-clock"></i> @item.DurationMinutes phút</span>
+                        <span><i class="fa-solid fa-users"></i> Có giới hạn</span>
+                    </div>
+                    <a href="/Workshops/Details/@item.Id" style="display: block; text-align: center; background-color: #333; color: white; padding: 0.8rem; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background-color 0.3s ease;" onmouseover="this.style.backgroundColor='#d63384'" onmouseout="this.style.backgroundColor='#333'">Xem chi tiết & Đặt lịch</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

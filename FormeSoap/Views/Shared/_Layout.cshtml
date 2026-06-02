@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FORMÉ SOAP</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/">Formé Soap</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/Products">SẢN PHẨM</a></li>
+                    <li><a href="/Workshops">ĐĂNG KÍ WORKSHOP</a></li>
+                    <li><a href="/Home/About">VỀ FORMÉ SOAP</a></li>
+                    <li><a href="/Home/Contact">LIÊN HỆ</a></li>
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <li><a href="/Admin/Index" style="color: #d63384; font-weight: bold;">ADMIN DASHBOARD</a></li>
+                    }
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="/Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a href="/Account/Profile" aria-label="User Account" title="Hồ sơ cá nhân"><i class="fa-regular fa-user"></i></a>
+                }
+                else
+                {
+                    <a href="/Account/Login" style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase;">Đăng nhập</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="global-footer">
+        <div class="footer-container">
+            <div class="footer-column brand-column">
+                <div class="footer-logo">FORMÉ SOAP</div>
+                <div class="footer-tagline">"Formed with care"</div>
+            </div>
+            <div class="footer-column">
+                <h4>CHÍNH SÁCH</h4>
+                <ul>
+                    <li><a href="#">Chính sách giao hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Bảo mật thông tin</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>GIỚI THIỆU</h4>
+                <ul>
+                    <li><a href="/Home/About">Về chúng tôi</a></li>
+                    <li><a href="/Products">Sản phẩm</a></li>
+                    <li><a href="#">Workshop</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/main.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

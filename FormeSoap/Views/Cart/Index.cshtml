@@ -1,0 +1,87 @@
+@model IEnumerable<FormeSoap.Models.ViewModels.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div style="padding: 4rem 2rem; max-width: 1000px; margin: 0 auto;">
+    <h2 class="section-title">GIỎ HÀNG CỦA BẠN</h2>
+
+    @if (!Model.Any())
+    {
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.2rem; color: #555;">Giỏ hàng của bạn đang trống.</p>
+            <a asp-controller="Products" asp-action="Index" class="btn-primary" style="margin-top: 2rem;">TIẾP TỤC MUA SẮM</a>
+        </div>
+    }
+    else
+    {
+        <table style="width: 100%; border-collapse: collapse; margin-top: 2rem;">
+            <thead>
+                <tr style="border-bottom: 2px solid #333; text-align: left;">
+                    <th style="padding: 1rem;">Sản phẩm</th>
+                    <th style="padding: 1rem;">Giá</th>
+                    <th style="padding: 1rem; text-align: center;">Số lượng</th>
+                    <th style="padding: 1rem; text-align: right;">Tổng</th>
+                    <th style="padding: 1rem; text-align: center;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr style="border-bottom: 1px solid #eaeaea;">
+                        <td style="padding: 1rem; display: flex; align-items: center; gap: 1rem;">
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/Banner.png" : item.ImageUrl)" alt="@item.ProductName" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;" />
+                            <span style="font-weight: 500;">@item.ProductName</span>
+                        </td>
+                        <td style="padding: 1rem;">@item.Price.ToString("N0") VNĐ</td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" id="form_qty_@item.ProductId" style="display: inline-flex; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; align-items: center;">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button type="button" onclick="updateCartQty(@item.ProductId, -1, @(item.IsPreOrder ? 99 : item.StockQuantity))" style="padding: 0.5rem 0.8rem; background: #f5f5f5; border: none; cursor: pointer;">-</button>
+                                <input type="number" id="qty_@item.ProductId" name="quantity" value="@item.Quantity" min="1" max="@(item.IsPreOrder ? 99 : item.StockQuantity)" style="width: 45px; text-align: center; border: none; border-left: 1px solid #ddd; border-right: 1px solid #ddd; outline: none; background: #fff;" onchange="submitCartQty(@item.ProductId, @(item.IsPreOrder ? 99 : item.StockQuantity))" />
+                                <button type="button" id="btnPlus_@item.ProductId" onclick="updateCartQty(@item.ProductId, 1, @(item.IsPreOrder ? 99 : item.StockQuantity))" style="padding: 0.5rem 0.8rem; background: #f5f5f5; border: none; cursor: pointer;" @(item.StockQuantity <= item.Quantity && !item.IsPreOrder ? "disabled" : "")>+</button>
+                            </form>
+                        </td>
+                        <td style="padding: 1rem; text-align: right; font-weight: bold;">@item.Total.ToString("N0") VNĐ</td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <form asp-controller="Cart" asp-action="Remove" method="post">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button type="submit" style="background: none; border: none; color: #dc3545; cursor: pointer; text-decoration: underline;">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div style="margin-top: 3rem; text-align: right;">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 1.5rem;">TỔNG CỘNG: @Model.Sum(x => x.Total).ToString("N0") VNĐ</h3>
+            <a asp-controller="Checkout" asp-action="Index" class="btn-primary" style="padding: 1rem 3rem;">THANH TOÁN NGAY</a>
+        </div>
+    }
+</div>
+
+<script>
+    function updateCartQty(productId, change, maxStock) {
+        const input = document.getElementById('qty_' + productId);
+        let current = parseInt(input.value) || 1;
+        let next = current + change;
+        if (next < 1) next = 1;
+        if (next > maxStock) next = maxStock;
+        
+        if (next !== current) {
+            input.value = next;
+            document.getElementById('form_qty_' + productId).submit();
+        }
+    }
+
+    function submitCartQty(productId, maxStock) {
+        const input = document.getElementById('qty_' + productId);
+        let val = parseInt(input.value) || 1;
+        if (val < 1) val = 1;
+        if (val > maxStock) val = maxStock;
+        input.value = val;
+        document.getElementById('form_qty_' + productId).submit();
+    }
+</script>

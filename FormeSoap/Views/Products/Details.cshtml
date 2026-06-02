@@ -1,0 +1,108 @@
+@model FormeSoap.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div style="padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; display: flex; gap: 4rem;">
+    <div style="flex: 1;">
+        <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=800&auto=format&fit=crop" : Model.ImageUrl)" alt="@Model.Name" style="width: 100%; border-radius: 8px; object-fit: cover;" />
+    </div>
+    
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+        <div style="font-size: 0.9rem; text-transform: uppercase; color: #888; margin-bottom: 0.5rem;">
+            @Model.Category.Name
+        </div>
+        <h1 style="font-family: var(--font-heading); margin-bottom: 1rem;">@Model.Name</h1>
+        <div style="font-size: 1.5rem; font-weight: 500; margin-bottom: 2rem;">
+            @Model.Price.ToString("N0") VNĐ
+        </div>
+        
+        <p style="color: #444; margin-bottom: 2rem; line-height: 1.8;">
+            @Model.Description
+        </p>
+
+        @if (!string.IsNullOrEmpty(Model.SkinType) || !string.IsNullOrEmpty(Model.ActiveIngredient) || !string.IsNullOrEmpty(Model.Benefit))
+        {
+            <div style="background-color: #f9f9f9; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem;">Chi tiết sản phẩm</h4>
+                <ul style="list-style: disc; padding-left: 1.2rem; color: #555;">
+                    @if (!string.IsNullOrEmpty(Model.SkinType)) { <li><strong>Loại da:</strong> @Model.SkinType</li> }
+                    @if (!string.IsNullOrEmpty(Model.ActiveIngredient)) { <li><strong>Thành phần chính:</strong> @Model.ActiveIngredient</li> }
+                    @if (!string.IsNullOrEmpty(Model.Benefit)) { <li><strong>Công dụng:</strong> @Model.Benefit</li> }
+                </ul>
+            </div>
+        }
+
+        <div style="margin-bottom: 1rem;">
+            <strong style="display: block; margin-bottom: 0.5rem;">Tình trạng:</strong>
+            @if (Model.StockQuantity > 0)
+            {
+                <span style="color: green;">Còn hàng (@Model.StockQuantity)</span>
+            }
+            else if (Model.IsPreOrder)
+            {
+                <span style="color: #ffcc00; font-weight: bold;">Pre-Order (Đặt trước)</span>
+            }
+            else
+            {
+                <span style="color: red;">Hết hàng</span>
+            }
+        </div>
+
+        <form asp-controller="Cart" asp-action="Add" method="post" style="width: 100%; margin-top: 1rem;">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                <span style="font-weight: 500;">Số lượng:</span>
+                <div style="display: flex; border: 1px solid #ddd; border-radius: 4px; overflow: hidden;">
+                    <button type="button" onclick="updateQty(-1)" style="padding: 0.5rem 1rem; background: #f5f5f5; border: none; cursor: pointer;">-</button>
+                    <input type="number" id="qtyInput" name="quantity" value="1" min="1" max="@(Model.IsPreOrder ? 99 : Model.StockQuantity)" style="width: 50px; text-align: center; border: none; border-left: 1px solid #ddd; border-right: 1px solid #ddd; outline: none;" onchange="validateQty(this)" />
+                    <button type="button" onclick="updateQty(1)" id="btnPlus" style="padding: 0.5rem 1rem; background: #f5f5f5; border: none; cursor: pointer;">+</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%;" @(Model.StockQuantity <= 0 && !Model.IsPreOrder ? "disabled" : "")>
+                THÊM VÀO GIỎ HÀNG
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const maxStock = @(Model.IsPreOrder ? 99 : Model.StockQuantity);
+    const qtyInput = document.getElementById('qtyInput');
+    const btnPlus = document.getElementById('btnPlus');
+
+    function updateQty(change) {
+        let current = parseInt(qtyInput.value) || 1;
+        let next = current + change;
+        if (next < 1) next = 1;
+        if (next > maxStock) next = maxStock;
+        qtyInput.value = next;
+        checkLimit(next);
+    }
+
+    function validateQty(input) {
+        let val = parseInt(input.value) || 1;
+        if (val < 1) val = 1;
+        if (val > maxStock) val = maxStock;
+        input.value = val;
+        checkLimit(val);
+    }
+
+    function checkLimit(val) {
+        if (val >= maxStock) {
+            btnPlus.disabled = true;
+            btnPlus.style.opacity = '0.5';
+            btnPlus.style.cursor = 'not-allowed';
+        } else {
+            btnPlus.disabled = false;
+            btnPlus.style.opacity = '1';
+            btnPlus.style.cursor = 'pointer';
+        }
+    }
+    
+    // Initial check
+    checkLimit(parseInt(qtyInput.value));
+</script>

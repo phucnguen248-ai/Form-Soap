@@ -1,0 +1,119 @@
+@model IEnumerable<FormeSoap.Models.Product>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Hero Section (Slider) -->
+<section class="hero-section hero-slider" id="hero">
+    <div class="slider-container">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <img src="/images/Banner.png" alt="Formé Soap Banner 1" />
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide">
+            <img src="/images/Banner2.png" alt="Formé Soap Banner 2" />
+        </div>
+        <!-- Slide 3 -->
+        <div class="slide">
+            <img src="/images/Banner3.png" alt="Formé Soap Banner 3" />
+        </div>
+        
+
+        <!-- Pagination Dots -->
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </div>
+</section>
+
+<!-- Who We Are -->
+<section class="who-we-are" id="who-we-are">
+    <h2 class="section-title">WHO WE ARE</h2>
+    <p>FORMÉ SOAP là một kế hoạch kinh doanh sáng tạo tập trung vào sản xuất xà phòng thủ công từ các nguyên liệu tự nhiên, kết hợp các yếu tố trang trí thẩm mỹ và cung cấp các workshop trải nghiệm.</p>
+    
+    <div class="image-gallery-4">
+        <img src="/images/whoweare.png" alt="Soap 1" />
+        <img src="/images/whoweare.png" alt="Soap 2" />
+        <img src="/images/whoweare.png" alt="Soap 3" />
+        <img src="/images/whoweare.png" alt="Soap 4" />
+    </div>
+
+    <button class="btn-primary">ABOUT US</button>
+</section>
+
+<!-- What We Do -->
+<section class="what-we-do" id="what-we-do">
+    <h2 class="section-title">WHAT WE DO</h2>
+    <p>Không chỉ đơn thuần là một sản phẩm xà phòng, chúng tôi mang đến cho khách hàng cơ hội tạo ra những "tác phẩm nghệ thuật" riêng biệt.</p>
+</section>
+
+<!-- New Products -->
+<section class="new-products" id="new-products">
+    <h2 class="section-title">SẢN PHẨM MỚI</h2>
+    
+    <div class="product-grid">
+        @if (Model != null)
+        {
+            foreach (var item in Model)
+            {
+                <div class="product-card">
+                    <span class="tag-new">NEW</span>
+                    <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" style="text-decoration: none; color: inherit; display: block;">
+                        <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/new_product.png" : item.ImageUrl)" alt="@item.Name" />
+                        <div class="product-name">@item.Name</div>
+                        <div class="product-price">@item.Price.ToString("N0") VNĐ</div>
+                    </a>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="promo-section">
+        <div class="badge-offer">
+            <span>20% Off Your</span>
+            First Order
+            <span style="font-size: 0.6rem; display:block; margin-top:5px;">SPECIAL</span>
+        </div>
+        <button class="btn-outline">ĐẾN CỬA HÀNG ></button>
+    </div>
+</section>
+
+<!-- Brand Story -->
+<section class="brand-story" id="brand-story">
+    <div class="story-content">
+        <h2>CÂU CHUYỆN<br />THƯƠNG HIỆU</h2>
+        <p>FORMÉ có nguồn gốc từ tiếng Pháp, trong đó: "Forme" có nghĩa là hình dáng, cấu trúc hoặc hình thức.</p>
+        <p>Điều này gợi lên hình ảnh xà phòng thủ công, mỗi bánh xà phòng là một "tác phẩm nghệ thuật" độc đáo, không phải sản xuất hàng loạt hay công nghiệp. Biểu tượng 'é' tạo cảm giác mềm mại, thanh lịch và tinh thần Pháp.</p>
+        <p>Điều này gợi lên sự tinh tế, chăm sóc bản thân, lối sống chậm rãi và gu thẩm mỹ cao.</p>
+        <p>FORMÉ cũng có thể được hiểu theo cách hiện đại là:</p>
+        <p style="font-style: italic; margin-top: 1.5rem;">"Formed with care" – Được tạo ra một cách cẩn thận.</p>
+    </div>
+    <div class="story-image">
+        <img src="/images/brand_story.png" alt="Brand Story Bathroom" />
+    </div>
+</section>
+
+<!-- Community -->
+<section class="community" id="community">
+    <h2 class="section-title">HOẠT ĐỘNG CỘNG ĐỒNG</h2>
+    <p>Khám phá cách chúng tôi đồng hành cùng cộng đồng để tạo ra những khoảnh khắc thư giãn và bền vững qua từng sự kiện.</p>
+    
+    <div class="image-gallery-3">
+        <div>
+            <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?q=80&w=400&auto=format&fit=crop" alt="Workshop 1" />
+            <div class="image-caption">Workshop làm xà phòng</div>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=400&auto=format&fit=crop" alt="Workshop 2" />
+            <div class="image-caption">Chia sẻ nguyên liệu tự nhiên</div>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=400&auto=format&fit=crop" alt="Workshop 3" />
+            <div class="image-caption">Kết nối cộng đồng yêu môi trường</div>
+        </div>
+    </div>
+</section>

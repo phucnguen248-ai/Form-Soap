@@ -1,0 +1,76 @@
+@model FormeSoap.Models.WorkshopBooking
+
+@{
+    ViewData["Title"] = "Đặt chỗ Workshop";
+    var session = ViewBag.Session as FormeSoap.Models.WorkshopSession;
+    int availableSeats = session.MaxParticipants - session.CurrentParticipants;
+}
+
+<div style="padding: 4rem 2rem; max-width: 800px; margin: 0 auto;">
+    <h2 style="font-family: var(--font-heading, 'Playfair Display', serif); text-align: center; margin-bottom: 2rem; color: #333; font-size: 2.5rem;">ĐẶT CHỖ WORKSHOP</h2>
+
+    <a href="/Workshops/Details/@session.WorkshopId" style="display: inline-block; margin-bottom: 2rem; color: #666; text-decoration: none; font-weight: 500;">
+        <i class="fa-solid fa-arrow-left"></i> Trở về trang chi tiết
+    </a>
+
+    @if (TempData["Error"] != null)
+    {
+        <div style="background: #ffebee; color: #c62828; padding: 1rem; margin-bottom: 2rem; border-radius: 4px; border: 1px solid #ffcdd2;">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+        <!-- Workshop Summary -->
+        <div style="background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 0 0 150px;">
+                <img src="@(string.IsNullOrEmpty(session.Workshop.ImageUrl) ? "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=300&auto=format&fit=crop" : session.Workshop.ImageUrl)" alt="@session.Workshop.Name" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px;" />
+            </div>
+            <div style="flex: 1; min-width: 250px;">
+                <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem; color: #333;">@session.Workshop.Name</h3>
+                <div style="color: #d63384; font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem;">
+                    @(session.Workshop.Price.HasValue && session.Workshop.Price.Value > 0 ? session.Workshop.Price.Value.ToString("N0") + " đ / người" : "Miễn phí")
+                </div>
+                <div style="color: #555; margin-bottom: 0.5rem;"><i class="fa-regular fa-calendar"></i> <strong>Ca học:</strong> @session.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
+                <div style="color: #555;"><i class="fa-solid fa-users"></i> <strong>Số chỗ còn trống:</strong> <span style="color: #2e7d32; font-weight: bold;">@availableSeats</span></div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div style="background: #fff; padding: 3rem; border: 1px solid #eaeaea; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.02);">
+            <h4 style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 1.5rem; margin-bottom: 2rem; color: #333; border-bottom: 1px solid #eee; padding-bottom: 1rem;">Thông tin đăng kí</h4>
+            
+            <form asp-action="ConfirmBooking" method="post">
+                <input type="hidden" name="SessionId" value="@session.Id" />
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label asp-for="CustomerName" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #555;">Họ và tên *</label>
+                    <input asp-for="CustomerName" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;" placeholder="Nhập họ và tên của bạn" />
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label asp-for="CustomerPhone" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #555;">Số điện thoại *</label>
+                        <input asp-for="CustomerPhone" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;" placeholder="Ví dụ: 0912345678" />
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label asp-for="CustomerEmail" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #555;">Email *</label>
+                        <input asp-for="CustomerEmail" type="email" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;" placeholder="Ví dụ: email@domain.com" />
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2.5rem;">
+                    <label asp-for="ParticipantsCount" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #555;">Số người tham gia *</label>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <input asp-for="ParticipantsCount" type="number" min="1" max="@availableSeats" required style="width: 100px; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; text-align: center; font-weight: bold; font-size: 1.1rem;" />
+                        <span style="color: #888; font-size: 0.9rem;">(Tối đa @availableSeats người)</span>
+                    </div>
+                </div>
+
+                <button type="submit" style="width: 100%; background-color: #333; color: white; border: none; padding: 1.2rem; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; cursor: pointer; transition: background-color 0.3s ease;" onmouseover="this.style.backgroundColor='#d63384'" onmouseout="this.style.backgroundColor='#333'">
+                    XÁC NHẬN ĐẶT CHỖ
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Tạo Danh Mục";
+}
+
+<div style="padding: 2rem; max-width: 600px;">
+    <h2>Tạo Danh Mục Mới</h2>
+    <form asp-action="Create" method="post" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+        <div>
+            <label asp-for="Name" style="display:block; margin-bottom: 0.5rem; font-weight: 500;">Tên danh mục</label>
+            <input asp-for="Name" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" required />
+            <span asp-validation-for="Name" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+        <div>
+            <label asp-for="Description" style="display:block; margin-bottom: 0.5rem; font-weight: 500;">Mô tả</label>
+            <textarea asp-for="Description" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" rows="4"></textarea>
+            <span asp-validation-for="Description" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+        <div style="margin-top: 1rem;">
+            <button type="submit" class="btn btn-primary" style="background-color: var(--color-accent); color: var(--color-primary); border:none; padding: 0.8rem 2rem; cursor:pointer;">Lưu</button>
+            <a asp-action="Index" style="margin-left: 1rem; color: #666; text-decoration: underline;">Hủy</a>
+        </div>
+    </form>
+</div>

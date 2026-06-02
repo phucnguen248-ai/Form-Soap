@@ -1,0 +1,53 @@
+@model IEnumerable<FormeSoap.Models.Workshop>
+
+@{
+    ViewData["Title"] = "Quản lý Workshop";
+}
+
+<div style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <h2 style="font-family: var(--font-heading); margin-bottom: 2rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">QUẢN LÝ WORKSHOP</h2>
+
+    <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem;">
+        <a href="/Admin/Index" style="color: #333; text-decoration: none; font-weight: 500;">
+            <i class="fa-solid fa-arrow-left"></i> Quay lại Dashboard
+        </a>
+        <a asp-action="Create" class="btn-primary" style="background-color: #333; color: white; border:none; padding: 0.6rem 1.2rem; border-radius: 4px; text-decoration: none;">Tạo mới Workshop</a>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+        <thead style="background: #f5f5f5;">
+            <tr style="text-align: left; color: #333;">
+                <th style="padding: 1rem;">Tên Workshop</th>
+                <th style="padding: 1rem;">Giá</th>
+                <th style="padding: 1rem;">Thời lượng (phút)</th>
+                <th style="padding: 1rem; text-align: center;">Trạng thái</th>
+                <th style="padding: 1rem; text-align: center;">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model) {
+                <tr style="border-bottom: 1px solid #eaeaea;">
+                    <td style="padding: 1rem; font-weight: 500;">@item.Name</td>
+                    <td style="padding: 1rem;">
+                        @(item.Price.HasValue && item.Price.Value > 0 ? item.Price.Value.ToString("N0") + " đ" : "Miễn phí")
+                    </td>
+                    <td style="padding: 1rem;">@item.DurationMinutes</td>
+                    <td style="padding: 1rem; text-align: center;">
+                        @if (item.IsActive) {
+                            <span style="background: #e8f5e9; color: #2e7d32; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">Hoạt động</span>
+                        } else {
+                            <span style="background: #ffebee; color: #c62828; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">Ẩn</span>
+                        }
+                    </td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <a asp-action="ManageSessions" asp-route-workshopId="@item.Id" style="color: #d63384; margin-right: 15px; text-decoration: none; font-weight: 500;">Quản lý Slot</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" style="color: #0066cc; margin-right: 15px; text-decoration: none;">Sửa</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa Workshop này? Mọi dữ liệu ca học cũng sẽ bị xóa!');">
+                            <button type="submit" style="color: red; background: none; border: none; padding: 0; cursor: pointer; font-size: 1rem; font-family: inherit;">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

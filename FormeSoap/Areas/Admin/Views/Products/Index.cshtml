@@ -1,0 +1,44 @@
+@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<div style="padding: 2rem;">
+    <h2>Quản lý sản phẩm</h2>
+    <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem;">
+        <a href="/Admin/Index" style="color: #333; text-decoration: none; font-weight: 500;">
+            <i class="fa-solid fa-arrow-left"></i> Quay lại Dashboard
+        </a>
+        <a asp-action="Create" class="btn btn-primary" style="background-color: var(--color-accent); color: var(--color-primary); border:none; padding: 0.5rem 1rem; border-radius: 4px;">Tạo mới</a>
+    </div>
+    <table class="table" style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+        <thead>
+            <tr style="border-bottom: 2px solid #ddd; text-align: left;">
+                <th style="padding: 0.5rem;">Tên</th>
+                <th style="padding: 0.5rem;">Danh mục</th>
+                <th style="padding: 0.5rem;">Giá</th>
+                <th style="padding: 0.5rem;">Tồn kho</th>
+                <th style="padding: 0.5rem;">Pre-Order</th>
+                <th style="padding: 0.5rem;">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem;">@item.Name</td>
+                <td style="padding: 0.5rem;">@item.Category.Name</td>
+                <td style="padding: 0.5rem;">@item.Price.ToString("N0")</td>
+                <td style="padding: 0.5rem;">@item.StockQuantity</td>
+                <td style="padding: 0.5rem;">@(item.IsPreOrder ? "Có" : "Không")</td>
+                <td style="padding: 0.5rem;">
+                    <a asp-action="Edit" asp-route-id="@item.Id" style="color: blue; margin-right: 10px;">Sửa</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa?');">
+                        <button type="submit" style="color: red; background: none; border: none; padding: 0; cursor: pointer; font-size: 1rem; font-family: inherit;">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

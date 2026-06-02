@@ -1,0 +1,10 @@
+# Thư mục cấu hình của Visual Studio
+.vs/
+
+# Thư mục chứa file biên dịch
+[Bb]in/
+[Oo]bj/
+
+# File cấu hình chứa mật khẩu nhạy cảm
+appsettings.json
+appsettings.Development.json

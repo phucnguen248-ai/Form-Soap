@@ -1,0 +1,140 @@
+@model FormeSoap.Models.ViewModels.UserProfileViewModel
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div style="padding: 4rem 2rem; max-width: 1000px; margin: 0 auto;">
+    <h2 class="section-title">HỒ SƠ CÁ NHÂN</h2>
+
+    <div style="display: flex; gap: 4rem; flex-wrap: wrap; margin-top: 2rem;">
+        <!-- Left Column: User Info -->
+        <div style="flex: 1; min-width: 300px;">
+            <div style="background: #fdfdfd; padding: 2.5rem; border: 1px solid #eaeaea; border-radius: 8px;">
+                <h3 style="font-family: var(--font-heading); margin-bottom: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">Thông tin tài khoản</h3>
+                <div style="display: flex; flex-direction: column; gap: 1.2rem; font-size: 1.05rem;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding-bottom: 0.5rem;">
+                        <strong style="color: #555;">Họ và tên:</strong>
+                        <span style="font-weight: 500;">@Model.User.FullName</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding-bottom: 0.5rem;">
+                        <strong style="color: #555; white-space: nowrap;">Email:</strong>
+                        <span style="overflow-wrap: anywhere; word-break: break-word; max-width: 65%; text-align: right;">@Model.User.Email</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding-bottom: 0.5rem;">
+                        <strong style="color: #555;">Số điện thoại:</strong>
+                        <span>@(string.IsNullOrEmpty(Model.User.PhoneNumber) ? "Chưa cập nhật" : Model.User.PhoneNumber)</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding-bottom: 0.5rem;">
+                        <strong style="color: #555;">Vai trò:</strong>
+                        <span style="background: #ffe6cc; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">@Model.User.Role</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="color: #555;">Ngày tham gia:</strong>
+                        <span>@Model.User.CreatedAt.ToString("dd/MM/yyyy")</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; text-align: center;">
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn-primary" style="background-color: #333; color: white; width: 100%;">ĐĂNG XUẤT</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Order History -->
+        <div style="flex: 2; min-width: 400px;">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">Lịch sử mua hàng</h3>
+            
+            @if (Model.Orders == null || !Model.Orders.Any())
+            {
+                <div style="background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px; text-align: center; color: #666;">
+                    Bạn chưa có đơn hàng nào. <a asp-controller="Products" asp-action="Index" style="color: #333; font-weight: 500;">Khám phá sản phẩm ngay!</a>
+                </div>
+            }
+            else
+            {
+                <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden;">
+                    <thead style="background: #f5f5f5;">
+                        <tr style="text-align: left; color: #333;">
+                            <th style="padding: 1rem;">Mã ĐH</th>
+                            <th style="padding: 1rem;">Ngày đặt</th>
+                            <th style="padding: 1rem;">Tổng tiền</th>
+                            <th style="padding: 1rem; text-align: center;">Trạng thái</th>
+                            <th style="padding: 1rem; text-align: center;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model.Orders)
+                        {
+                            <tr style="border-bottom: 1px solid #eaeaea;">
+                                <td style="padding: 1rem; font-weight: 500;">#@order.Id</td>
+                                <td style="padding: 1rem; color: #555;">@order.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                <td style="padding: 1rem; font-weight: bold; color: #d63384;">@order.TotalAmount.ToString("N0") đ</td>
+                                <td style="padding: 1rem; text-align: center;">
+                                    <span style="background: #e8f5e9; color: #2e7d32; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">@order.Status</span>
+                                </td>
+                                <td style="padding: 1rem; text-align: center;">
+                                    <a href="/Orders/Details/@order.Id" style="color: #0066cc; text-decoration: none; font-size: 0.95rem;">Xem chi tiết</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+            <h3 style="font-family: var(--font-heading); margin-top: 3rem; margin-bottom: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">Lịch sử Workshop</h3>
+            
+            @if (Model.WorkshopBookings == null || !Model.WorkshopBookings.Any())
+            {
+                <div style="background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px; text-align: center; color: #666;">
+                    Bạn chưa đăng kí Workshop nào. <a asp-controller="Workshops" asp-action="Index" style="color: #333; font-weight: 500;">Khám phá ngay!</a>
+                </div>
+            }
+            else
+            {
+                <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden;">
+                    <thead style="background: #f5f5f5;">
+                        <tr style="text-align: left; color: #333;">
+                            <th style="padding: 1rem;">Mã Đặt chỗ</th>
+                            <th style="padding: 1rem;">Workshop</th>
+                            <th style="padding: 1rem;">Ca học</th>
+                            <th style="padding: 1rem; text-align: center;">Số lượng</th>
+                            <th style="padding: 1rem;">Tổng tiền</th>
+                            <th style="padding: 1rem; text-align: center;">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model.WorkshopBookings)
+                        {
+                            <tr style="border-bottom: 1px solid #eaeaea;">
+                                <td style="padding: 1rem; font-weight: 500;">#WS-@booking.Id.ToString("D5")</td>
+                                <td style="padding: 1rem; color: #333;">@booking.Session.Workshop.Name</td>
+                                <td style="padding: 1rem; color: #555;">@booking.Session.StartTime.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td style="padding: 1rem; text-align: center; font-weight: bold;">@booking.ParticipantsCount</td>
+                                <td style="padding: 1rem; font-weight: bold; color: #d63384;">
+                                    @(booking.TotalPrice > 0 ? booking.TotalPrice.ToString("N0") + " đ" : "Miễn phí")
+                                </td>
+                                <td style="padding: 1rem; text-align: center;">
+                                    @if(booking.Status == "Pending")
+                                    {
+                                        <span style="background: #fff3e0; color: #e65100; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">Chờ xác nhận</span>
+                                    }
+                                    else if(booking.Status == "Confirmed" || booking.Status == "Attended")
+                                    {
+                                        <span style="background: #e8f5e9; color: #2e7d32; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">@booking.Status</span>
+                                    }
+                                    else
+                                    {
+                                        <span style="background: #ffebee; color: #c62828; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">Đã hủy</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

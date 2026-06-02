@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+    var orderId = ViewBag.OrderId;
+}
+
+<div style="padding: 4rem 2rem; max-width: 600px; margin: 0 auto; text-align: center;">
+    <div style="background: #e8f5e9; color: #2e7d32; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem auto; font-size: 2.5rem;">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    
+    <h2 class="section-title">ĐẶT HÀNG THÀNH CÔNG!</h2>
+    <p style="margin-top: 1rem; color: #555; font-size: 1.1rem; line-height: 1.6;">
+        Cảm ơn bạn đã tin tưởng và lựa chọn các sản phẩm của FORMÉ SOAP.<br/>
+        Mã đơn hàng của bạn là: <strong>#@orderId</strong>
+    </p>
+    <p style="margin-top: 0.5rem; color: #555; font-size: 1.1rem;">
+        Đơn hàng của bạn đang được chúng tôi xử lý. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất để xác nhận đơn hàng.
+    </p>
+    
+    <div style="margin-top: 3rem; display: flex; gap: 1rem; justify-content: center;">
+        <a asp-controller="Products" asp-action="Index" class="btn-outline" style="text-decoration: none;">TIẾP TỤC MUA SẮM</a>
+        @if (orderId != null)
+        {
+            <a href="/Orders/Details/@orderId" class="btn-primary" style="text-decoration: none;">XEM CHI TIẾT ĐƠN HÀNG</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,48 @@
+@model FormeSoap.Models.WorkshopBooking
+
+@{
+    ViewData["Title"] = "Đặt chỗ thành công";
+}
+
+<div style="padding: 4rem 2rem; max-width: 800px; margin: 0 auto;">
+    <div style="background: #fff; padding: 4rem; border: 1px solid #eaeaea; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center;">
+        
+        <div style="width: 80px; height: 80px; background-color: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem auto;">
+            <i class="fa-solid fa-check" style="color: #2e7d32; font-size: 2.5rem;"></i>
+        </div>
+        
+        <h2 style="font-family: var(--font-heading, 'Playfair Display', serif); color: #333; font-size: 2.5rem; margin-bottom: 1rem;">ĐẶT CHỖ THÀNH CÔNG!</h2>
+        <p style="color: #666; font-size: 1.1rem; margin-bottom: 3rem;">Cảm ơn bạn đã đăng kí tham gia Workshop cùng FORMÉ SOAP. Dưới đây là thông tin chi tiết về vé của bạn.</p>
+        
+        <div style="text-align: left; background: #fdfdfd; padding: 2.5rem; border: 1px dashed #ccc; border-radius: 8px; margin-bottom: 3rem;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                <span style="color: #888;">Mã vé:</span>
+                <strong style="color: #333;">#WS-@Model.Id.ToString("D5")</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                <span style="color: #888;">Tên khách hàng:</span>
+                <strong style="color: #333;">@Model.CustomerName</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                <span style="color: #888;">Khóa học:</span>
+                <strong style="color: #333;">@Model.Session.Workshop.Name</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                <span style="color: #888;">Thời gian:</span>
+                <strong style="color: #d63384;">@Model.Session.StartTime.ToString("dd/MM/yyyy HH:mm")</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                <span style="color: #888;">Số người:</span>
+                <strong style="color: #333;">@Model.ParticipantsCount người</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-top: 0.5rem;">
+                <span style="color: #888; font-size: 1.2rem;">Tổng tiền:</span>
+                <strong style="color: #d63384; font-size: 1.5rem;">@Model.TotalPrice.ToString("N0") đ</strong>
+            </div>
+        </div>
+
+        <div>
+            <a href="/Workshops" style="display: inline-block; background-color: #333; color: white; padding: 1rem 2.5rem; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background-color 0.3s ease; text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.backgroundColor='#d63384'" onmouseout="this.style.backgroundColor='#333'">Khám phá thêm Workshop</a>
+        </div>
+    </div>
+</div>

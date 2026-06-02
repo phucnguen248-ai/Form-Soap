@@ -1,0 +1,76 @@
+@model FormeSoap.Models.Order
+@{
+    ViewData["Title"] = "Thanh toán";
+    var cart = ViewBag.Cart as List<FormeSoap.Models.ViewModels.CartItem>;
+    var total = ViewBag.Total != null ? (decimal)ViewBag.Total : 0;
+}
+
+<div style="padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; display: flex; gap: 4rem; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 300px;">
+        <h2 class="section-title" style="text-align: left;">THÔNG TIN GIAO HÀNG</h2>
+        
+        @if (TempData["Error"] != null)
+        {
+            <div style="color: red; margin-bottom: 1rem;">@TempData["Error"]</div>
+        }
+
+        <form asp-action="PlaceOrder" method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+                <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Họ và tên</label>
+                <input type="text" name="CustomerName" value="@Model.CustomerName" required style="width: 100%; padding: 0.8rem; background: #fff; border: 1px solid #ddd; border-radius: 4px;" placeholder="Nhập họ và tên..." />
+            </div>
+            
+            <div>
+                <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Số điện thoại</label>
+                <input type="text" name="CustomerPhone" value="@Model.CustomerPhone" required style="width: 100%; padding: 0.8rem; background: #fff; border: 1px solid #ddd; border-radius: 4px;" placeholder="Nhập số điện thoại liên lạc..." />
+            </div>
+
+            <div>
+                <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Email (Không bắt buộc)</label>
+                <input type="email" name="CustomerEmail" value="@Model.CustomerEmail" style="width: 100%; padding: 0.8rem; background: #fff; border: 1px solid #ddd; border-radius: 4px;" placeholder="Nhập email (để nhận hóa đơn)..." />
+            </div>
+            
+            <div>
+                <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Địa chỉ giao hàng</label>
+                <textarea name="shippingAddress" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; min-height: 100px;" placeholder="Nhập địa chỉ nhận hàng chi tiết của bạn...">@Model.ShippingAddress</textarea>
+            </div>
+            
+            <div>
+                <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Phương thức thanh toán</label>
+                <div style="padding: 1rem; border: 1px solid #ddd; border-radius: 4px; background: #fafafa;">
+                    <input type="radio" checked id="cod" /> <label for="cod" style="cursor: pointer; font-weight: 500;">Thanh toán khi nhận hàng (COD)</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 1rem; padding: 1rem; font-size: 1.1rem;">ĐẶT HÀNG</button>
+        </form>
+    </div>
+
+    <div style="flex: 1; min-width: 300px; background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px;">
+        <h3 style="font-family: var(--font-heading); margin-bottom: 1.5rem; text-transform: uppercase;">Đơn hàng của bạn</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            @if (cart != null)
+            {
+                foreach (var item in cart)
+                {
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding-bottom: 1rem;">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/Banner.png" : item.ImageUrl)" alt="@item.ProductName" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
+                            <div>
+                                <div style="font-weight: 500;">@item.ProductName</div>
+                                <div style="font-size: 0.85rem; color: #666;">Số lượng: @item.Quantity</div>
+                            </div>
+                        </div>
+                        <div style="font-weight: 500;">@item.Total.ToString("N0") đ</div>
+                    </div>
+                }
+            }
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #333;">
+            <strong style="font-size: 1.2rem;">TỔNG CỘNG</strong>
+            <strong style="font-size: 1.2rem; color: #d63384;">@total.ToString("N0") VNĐ</strong>
+        </div>
+    </div>
+</div>

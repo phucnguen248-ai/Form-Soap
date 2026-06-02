@@ -1,0 +1,43 @@
+@model FormeSoap.Models.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div style="padding: 4rem 2rem; max-width: 500px; margin: 0 auto;">
+    <h2 class="section-title">ĐĂNG KÝ</h2>
+
+    <form asp-action="Register" method="post" style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem;">
+        <div asp-validation-summary="ModelOnly" style="color: red; font-size: 0.9rem;"></div>
+
+        <div>
+            <label asp-for="FullName" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Họ và tên</label>
+            <input asp-for="FullName" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
+            <span asp-validation-for="FullName" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+
+        <div>
+            <label asp-for="Email" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+            <input asp-for="Email" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
+            <span asp-validation-for="Email" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+
+        <div>
+            <label asp-for="Password" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Mật khẩu</label>
+            <input asp-for="Password" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
+            <span asp-validation-for="Password" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+
+        <div>
+            <label asp-for="ConfirmPassword" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Xác nhận mật khẩu</label>
+            <input asp-for="ConfirmPassword" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
+            <span asp-validation-for="ConfirmPassword" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">ĐĂNG KÝ</button>
+        
+        <div style="text-align: center; margin-top: 1rem;">
+            <a asp-action="Login" style="color: #666; text-decoration: underline;">Đã có tài khoản? Đăng nhập</a>
+        </div>
+    </form>
+</div>

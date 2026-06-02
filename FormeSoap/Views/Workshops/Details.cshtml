@@ -1,0 +1,83 @@
+@model FormeSoap.Models.Workshop
+
+@{
+    ViewData["Title"] = Model.Name;
+    var availableSessions = ViewBag.AvailableSessions as List<FormeSoap.Models.WorkshopSession>;
+}
+
+<div style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+    <a href="/Workshops" style="display: inline-block; margin-bottom: 2rem; color: #666; text-decoration: none; font-weight: 500;">
+        <i class="fa-solid fa-arrow-left"></i> Trở về danh sách
+    </a>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 4rem; margin-bottom: 4rem;">
+        <div style="flex: 1; min-width: 300px;">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=800&auto=format&fit=crop" : Model.ImageUrl)" alt="@Model.Name" style="width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);" />
+        </div>
+        <div style="flex: 1; min-width: 300px;">
+            <h1 style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 2.5rem; margin-bottom: 1rem; color: #333;">@Model.Name</h1>
+            <div style="color: #d63384; font-weight: bold; font-size: 1.8rem; margin-bottom: 1.5rem;">
+                @(Model.Price.HasValue && Model.Price.Value > 0 ? Model.Price.Value.ToString("N0") + " đ" : "Miễn phí")
+            </div>
+            
+            <div style="display: flex; gap: 2rem; margin-bottom: 2rem; padding: 1rem 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee;">
+                <div>
+                    <span style="display: block; color: #888; font-size: 0.9rem; margin-bottom: 0.3rem;">Thời lượng</span>
+                    <strong style="color: #333;"><i class="fa-regular fa-clock"></i> @Model.DurationMinutes phút</strong>
+                </div>
+            </div>
+
+            <h4 style="font-size: 1.2rem; margin-bottom: 1rem; color: #333;">Giới thiệu khóa học</h4>
+            <p style="color: #555; line-height: 1.8; margin-bottom: 2rem; white-space: pre-line;">
+                @Model.Description
+            </p>
+        </div>
+    </div>
+
+    <div style="background: #fdfdfd; padding: 3rem; border: 1px solid #eaeaea; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.02);">
+        <h3 style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 1.8rem; margin-bottom: 2rem; color: #333; text-align: center;">CHỌN CA HỌC</h3>
+
+        @if (availableSessions != null && availableSessions.Any())
+        {
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #eee; text-align: left;">
+                            <th style="padding: 1rem; color: #555;">Thời gian bắt đầu</th>
+                            <th style="padding: 1rem; color: #555;">Số chỗ trống</th>
+                            <th style="padding: 1rem; text-align: right;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var session in availableSessions)
+                        {
+                            int availableSeats = session.MaxParticipants - session.CurrentParticipants;
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 1.5rem 1rem; font-weight: 500; font-size: 1.1rem;">
+                                    <i class="fa-regular fa-calendar" style="color: #d63384; margin-right: 0.5rem;"></i>
+                                    @session.StartTime.ToString("dd/MM/yyyy - HH:mm")
+                                </td>
+                                <td style="padding: 1.5rem 1rem;">
+                                    <span style="background: #e8f5e9; color: #2e7d32; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 500;">
+                                        Còn @availableSeats chỗ
+                                    </span>
+                                </td>
+                                <td style="padding: 1.5rem 1rem; text-align: right;">
+                                    <a href="/Workshops/Book?sessionId=@session.Id" style="display: inline-block; background-color: #333; color: white; padding: 0.8rem 2rem; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background-color 0.3s ease;" onmouseover="this.style.backgroundColor='#d63384'" onmouseout="this.style.backgroundColor='#333'">Đặt chỗ ngay</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div style="text-align: center; padding: 3rem; background: #fff5f5; border-radius: 8px;">
+                <i class="fa-regular fa-face-frown" style="font-size: 3rem; color: #e57373; margin-bottom: 1rem;"></i>
+                <h4 style="color: #d32f2f; margin-bottom: 0.5rem;">Rất tiếc!</h4>
+                <p style="color: #666;">Hiện tại Workshop này chưa có ca học nào được mở hoặc đã hết chỗ trống.<br/>Vui lòng quay lại sau nhé!</p>
+            </div>
+        }
+    </div>
+</div>

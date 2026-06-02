@@ -1,0 +1,58 @@
+@model FormeSoap.Models.Order
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng #" + Model.Id;
+}
+
+<div style="padding: 4rem 2rem; max-width: 1000px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 class="section-title" style="margin: 0; text-align: left;">ĐƠN HÀNG #@Model.Id</h2>
+        <span style="background: #e8f5e9; color: #2e7d32; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 500;">@Model.Status</span>
+    </div>
+
+    <div style="display: flex; gap: 4rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">Thông tin giao hàng</h3>
+            <div style="background: #fdfdfd; padding: 1.5rem; border: 1px solid #eaeaea; border-radius: 8px;">
+                <p style="margin-bottom: 0.5rem;"><strong>Người nhận:</strong> @Model.CustomerName</p>
+                <p style="margin-bottom: 0.5rem;"><strong>Số điện thoại:</strong> @Model.CustomerPhone</p>
+                <p style="margin-bottom: 0.5rem; overflow-wrap: anywhere; word-break: break-word;"><strong>Email:</strong> @(string.IsNullOrEmpty(Model.CustomerEmail) ? "Không có" : Model.CustomerEmail)</p>
+                <p style="margin-bottom: 0.5rem;"><strong>Địa chỉ:</strong> @Model.ShippingAddress</p>
+                <p style="margin-bottom: 0.5rem;"><strong>Ngày đặt:</strong> @Model.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+                <p style="margin-bottom: 0;"><strong>Thanh toán:</strong> @Model.PaymentMethod</p>
+            </div>
+        </div>
+
+        <div style="flex: 2; min-width: 400px;">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">Sản phẩm đã đặt</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #ddd; text-align: left; color: #555;">
+                        <th style="padding: 1rem 0;">Sản phẩm</th>
+                        <th style="padding: 1rem 0; text-align: center;">Số lượng</th>
+                        <th style="padding: 1rem 0; text-align: right;">Đơn giá</th>
+                        <th style="padding: 1rem 0; text-align: right;">Tổng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        var itemTotal = item.Quantity * item.Price;
+                        <tr style="border-bottom: 1px dashed #eaeaea;">
+                            <td style="padding: 1rem 0; display: flex; align-items: center; gap: 1rem;">
+                                <img src="@(string.IsNullOrEmpty(item.Product.ImageUrl) ? "/images/Banner.png" : item.Product.ImageUrl)" alt="@item.Product.Name" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
+                                <span style="font-weight: 500;">@item.Product.Name</span>
+                            </td>
+                            <td style="padding: 1rem 0; text-align: center;">@item.Quantity</td>
+                            <td style="padding: 1rem 0; text-align: right;">@item.Price.ToString("N0") đ</td>
+                            <td style="padding: 1rem 0; text-align: right; font-weight: 500;">@itemTotal.ToString("N0") đ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            
+            <div style="text-align: right; margin-top: 1.5rem; font-size: 1.2rem;">
+                <strong>TỔNG CỘNG: </strong> <span style="color: #d63384; font-weight: bold;">@Model.TotalAmount.ToString("N0") VNĐ</span>
+            </div>
+        </div>
+    </div>
+</div>

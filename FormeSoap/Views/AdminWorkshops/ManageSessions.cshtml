@@ -1,0 +1,104 @@
+@model FormeSoap.Models.Workshop
+
+@{
+    ViewData["Title"] = "Quản lý Ca học - " + Model.Name;
+}
+
+<div style="padding: 2rem; max-width: 1000px; margin: 0 auto;">
+    <h2 style="font-family: var(--font-heading); margin-bottom: 0.5rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">QUẢN LÝ SLOT</h2>
+    <h3 style="color: #666; margin-bottom: 2rem; font-weight: normal;">Workshop: @Model.Name</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div style="background: #e8f5e9; color: #2e7d32; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px; border: 1px solid #c8e6c9;">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div style="background: #ffebee; color: #c62828; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px; border: 1px solid #ffcdd2;">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <a href="/AdminWorkshops/Index" style="display: inline-block; margin-bottom: 2rem; color: #333; text-decoration: none; font-weight: 500;">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách Workshop
+    </a>
+
+    <!-- Add Session Form -->
+    <div style="background: #fdfdfd; padding: 1.5rem; border: 1px solid #eaeaea; border-radius: 8px; margin-bottom: 3rem;">
+        <h4 style="margin-bottom: 1rem; font-family: var(--font-heading);">Thêm ca học mới</h4>
+        <form asp-action="AddSession" method="post" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+            <input type="hidden" name="workshopId" value="@Model.Id" />
+            
+            <div style="flex: 2; min-width: 250px;">
+                <label for="startTime" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Thời gian bắt đầu *</label>
+                <input type="datetime-local" id="startTime" name="startTime" required style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px;" />
+            </div>
+            
+            <div style="flex: 1; min-width: 150px;">
+                <label for="maxParticipants" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Số người tối đa *</label>
+                <input type="number" id="maxParticipants" name="maxParticipants" required min="1" value="10" style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px;" />
+            </div>
+            
+            <div>
+                <button type="submit" style="background-color: #333; color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: 500;">Thêm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Sessions List -->
+    <h4 style="font-family: var(--font-heading); margin-bottom: 1rem;">Danh sách các ca học</h4>
+    @if (Model.Sessions != null && Model.Sessions.Any())
+    {
+        <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+            <thead style="background: #f5f5f5;">
+                <tr style="text-align: left; color: #333;">
+                    <th style="padding: 1rem;">Thời gian</th>
+                    <th style="padding: 1rem; text-align: center;">Số lượng khách</th>
+                    <th style="padding: 1rem; text-align: center;">Trạng thái</th>
+                    <th style="padding: 1rem; text-align: center;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var session in Model.Sessions)
+                {
+                    bool isFull = session.CurrentParticipants >= session.MaxParticipants;
+                    bool isPast = session.StartTime < DateTime.Now;
+                    
+                    <tr style="border-bottom: 1px solid #eaeaea;">
+                        <td style="padding: 1rem; font-weight: 500;">@session.StartTime.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td style="padding: 1rem; text-align: center;">
+                            @session.CurrentParticipants / @session.MaxParticipants
+                        </td>
+                        <td style="padding: 1rem; text-align: center;">
+                            @if (isPast)
+                            {
+                                <span style="background: #e0e0e0; color: #555; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem;">Đã qua</span>
+                            }
+                            else if (isFull)
+                            {
+                                <span style="background: #ffebee; color: #c62828; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem;">Đã đầy</span>
+                            }
+                            else
+                            {
+                                <span style="background: #e8f5e9; color: #2e7d32; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem;">Còn chỗ</span>
+                            }
+                        </td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <form asp-action="DeleteSession" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa ca học này?');">
+                                <input type="hidden" name="sessionId" value="@session.Id" />
+                                <button type="submit" style="color: red; background: none; border: none; padding: 0; cursor: pointer; font-size: 0.95rem;">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p style="color: #666; font-style: italic;">Chưa có ca học nào được lên lịch cho Workshop này.</p>
+    }
+</div>

@@ -1,0 +1,50 @@
+@model FormeSoap.Models.Workshop
+
+@{
+    ViewData["Title"] = "Thêm mới Workshop";
+}
+
+<div style="padding: 2rem; max-width: 800px; margin: 0 auto;">
+    <h2 style="font-family: var(--font-heading); margin-bottom: 2rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">THÊM MỚI WORKSHOP</h2>
+
+    <a href="/AdminWorkshops/Index" style="display: inline-block; margin-bottom: 1.5rem; color: #333; text-decoration: none; font-weight: 500;">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
+    </a>
+
+    <div style="background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px;">
+        <form asp-action="Create" method="post">
+            <div style="margin-bottom: 1.5rem;">
+                <label asp-for="Name" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Tên Workshop *</label>
+                <input asp-for="Name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" />
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label asp-for="Description" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Mô tả</label>
+                <textarea asp-for="Description" rows="4" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 2rem; margin-bottom: 1.5rem;">
+                <div style="flex: 1;">
+                    <label asp-for="Price" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Giá (VNĐ) (Bỏ trống nếu Miễn phí)</label>
+                    <input asp-for="Price" type="number" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" />
+                </div>
+                <div style="flex: 1;">
+                    <label asp-for="DurationMinutes" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Thời lượng (phút) *</label>
+                    <input asp-for="DurationMinutes" type="number" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" />
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label asp-for="ImageUrl" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">URL Hình ảnh</label>
+                <input asp-for="ImageUrl" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="/images/workshop1.jpg" />
+            </div>
+
+            <div style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                <input asp-for="IsActive" type="checkbox" style="width: 18px; height: 18px;" checked />
+                <label asp-for="IsActive" style="font-weight: 500;">Đang hoạt động</label>
+            </div>
+
+            <button type="submit" style="background-color: #333; color: white; border: none; padding: 1rem 2rem; font-size: 1rem; border-radius: 4px; cursor: pointer; width: 100%;">Tạo Workshop</button>
+        </form>
+    </div>
+</div>
