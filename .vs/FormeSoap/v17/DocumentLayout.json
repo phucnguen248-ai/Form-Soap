@@ -1,12 +1,37 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "E:\\.NET_code\\FormeSoap\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3249CC4F-D6B1-4C7C-AFA0-C6E638A72627}|FormeSoap\\FormeSoap.csproj|e:\\.net_code\\formesoap\\formesoap\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3249CC4F-D6B1-4C7C-AFA0-C6E638A72627}|FormeSoap\\FormeSoap.csproj|solutionrelative:formesoap\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\.NET_code\\FormeSoap\\FormeSoap\\appsettings.json",
+              "RelativeDocumentMoniker": "FormeSoap\\appsettings.json",
+              "ToolTip": "E:\\.NET_code\\FormeSoap\\FormeSoap\\appsettings.json",
+              "RelativeToolTip": "FormeSoap\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-04T09:24:40.334Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

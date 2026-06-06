@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FormeSoap")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2dbd476ce19f94ec57bd3c476e33f6524f093a12")]
 [assembly: System.Reflection.AssemblyProductAttribute("FormeSoap")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FormeSoap")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

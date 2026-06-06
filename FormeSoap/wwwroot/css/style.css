@@ -388,3 +388,59 @@ ul {
     font-style: italic;
     margin-top: 0.5rem;
 }
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 967px) {
+    .header-container { 
+        flex-direction: row; 
+        justify-content: space-between; 
+        align-items: center; 
+        padding: 0.8rem 1rem; 
+    }
+    .mobile-menu-toggle { display: block !important; flex: 1; }
+    .logo { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; width: auto; z-index: 10; }
+    .logo a { font-size: 1.2rem; white-space: nowrap; }
+    .header-icons { flex: 1; justify-content: flex-end; gap: 1.2rem; align-items: center; }
+    .header-icons a i { font-size: 1.2rem; }
+    .login-text { display: none; }
+    .main-nav { 
+        display: none; 
+        position: absolute; 
+        top: 100%; 
+        left: 0; 
+        width: 100%; 
+        background: #fff; 
+        border-top: 1px solid #eaeaea; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    }
+    .main-nav.active { display: block; }
+    .main-nav ul { 
+        flex-direction: column; 
+        gap: 0; 
+        padding: 0; 
+    }
+    .main-nav li { 
+        width: 100%; 
+        text-align: center; 
+        border-bottom: 1px solid #f5f5f5; 
+    }
+    .main-nav a { 
+        display: block; 
+        padding: 1rem; 
+    }
+
+    .image-gallery-4 { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .brand-story { flex-direction: column; text-align: center; gap: 2rem; }
+    .image-gallery-3 { grid-template-columns: repeat(2, 1fr); }
+    .footer-container { flex-wrap: wrap; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+    .slide img { max-height: 400px; }
+    .image-gallery-4 { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .image-gallery-3 { grid-template-columns: 1fr; }
+    .promo-section { flex-direction: column; }
+    .footer-column { width: 100%; text-align: center; }
+}

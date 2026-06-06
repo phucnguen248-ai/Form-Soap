@@ -142,3 +142,4 @@ E:\.NET_code\FormeSoap\FormeSoap\bin\Debug\net8.0\MailKit.dll
 E:\.NET_code\FormeSoap\FormeSoap\bin\Debug\net8.0\MimeKit.dll
 E:\.NET_code\FormeSoap\FormeSoap\bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll
 E:\.NET_code\FormeSoap\FormeSoap\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+E:\.NET_code\FormeSoap\FormeSoap\obj\Debug\net8.0\FormeSoap.sourcelink.json
