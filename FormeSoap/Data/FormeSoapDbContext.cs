@@ -18,6 +18,7 @@ namespace FormeSoap.Data
         public DbSet<Workshop> Workshops { get; set; } = null!;
         public DbSet<WorkshopSession> WorkshopSessions { get; set; } = null!;
         public DbSet<WorkshopBooking> WorkshopBookings { get; set; } = null!;
+        public DbSet<BlogPost> BlogPosts { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

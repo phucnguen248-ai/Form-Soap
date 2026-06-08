@@ -13,10 +13,12 @@ namespace FormeSoap.Controllers
     public class AdminWorkshopsController : Controller
     {
         private readonly FormeSoapDbContext _context;
+        private readonly IWebHostEnvironment _hostEnvironment;
 
-        public AdminWorkshopsController(FormeSoapDbContext context)
+        public AdminWorkshopsController(FormeSoapDbContext context, IWebHostEnvironment hostEnvironment)
         {
             _context = context;
+            _hostEnvironment = hostEnvironment;
         }
 
         // GET: AdminWorkshops
@@ -34,10 +36,40 @@ namespace FormeSoap.Controllers
         // POST: AdminWorkshops/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Name,Description,Price,DurationMinutes,ImageUrl,IsActive")] Workshop workshop)
+        public async Task<IActionResult> Create([Bind("Name,Description,Price,DurationMinutes,ImageUrl,ImageFile,IsActive")] Workshop workshop)
         {
+            if (workshop.ImageFile != null)
+            {
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+                var extension = System.IO.Path.GetExtension(workshop.ImageFile.FileName).ToLowerInvariant();
+
+                if (!allowedExtensions.Contains(extension) || !workshop.ImageFile.ContentType.StartsWith("image/"))
+                {
+                    ModelState.AddModelError("ImageFile", "Vui lòng chỉ tải lên file hình ảnh định dạng JPG, JPEG hoặc PNG.");
+                }
+            }
+
             if (ModelState.IsValid)
             {
+                if (workshop.ImageFile != null)
+                {
+                    string wwwRootPath = _hostEnvironment.WebRootPath;
+                    string fileName = Guid.NewGuid().ToString() + System.IO.Path.GetExtension(workshop.ImageFile.FileName);
+                    string workshopPath = System.IO.Path.Combine(wwwRootPath, @"images\workshops");
+                    
+                    if (!System.IO.Directory.Exists(workshopPath))
+                    {
+                        System.IO.Directory.CreateDirectory(workshopPath);
+                    }
+
+                    using (var fileStream = new System.IO.FileStream(System.IO.Path.Combine(workshopPath, fileName), System.IO.FileMode.Create))
+                    {
+                        await workshop.ImageFile.CopyToAsync(fileStream);
+                    }
+
+                    workshop.ImageUrl = @"/images/workshops/" + fileName;
+                }
+
                 _context.Add(workshop);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -64,17 +96,57 @@ namespace FormeSoap.Controllers
         // POST: AdminWorkshops/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,DurationMinutes,ImageUrl,IsActive")] Workshop workshop)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,DurationMinutes,ImageUrl,ImageFile,IsActive")] Workshop workshop)
         {
             if (id != workshop.Id)
             {
                 return NotFound();
             }
 
+            if (workshop.ImageFile != null)
+            {
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+                var extension = System.IO.Path.GetExtension(workshop.ImageFile.FileName).ToLowerInvariant();
+
+                if (!allowedExtensions.Contains(extension) || !workshop.ImageFile.ContentType.StartsWith("image/"))
+                {
+                    ModelState.AddModelError("ImageFile", "Vui lòng chỉ tải lên file hình ảnh định dạng JPG, JPEG hoặc PNG.");
+                }
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
+                    if (workshop.ImageFile != null)
+                    {
+                        string wwwRootPath = _hostEnvironment.WebRootPath;
+                        string fileName = Guid.NewGuid().ToString() + System.IO.Path.GetExtension(workshop.ImageFile.FileName);
+                        string workshopPath = System.IO.Path.Combine(wwwRootPath, @"images\workshops");
+
+                        if (!System.IO.Directory.Exists(workshopPath))
+                        {
+                            System.IO.Directory.CreateDirectory(workshopPath);
+                        }
+
+                        // Delete old image
+                        if (!string.IsNullOrEmpty(workshop.ImageUrl))
+                        {
+                            var oldImagePath = System.IO.Path.Combine(wwwRootPath, workshop.ImageUrl.TrimStart('/'));
+                            if (System.IO.File.Exists(oldImagePath))
+                            {
+                                System.IO.File.Delete(oldImagePath);
+                            }
+                        }
+
+                        using (var fileStream = new System.IO.FileStream(System.IO.Path.Combine(workshopPath, fileName), System.IO.FileMode.Create))
+                        {
+                            await workshop.ImageFile.CopyToAsync(fileStream);
+                        }
+
+                        workshop.ImageUrl = @"/images/workshops/" + fileName;
+                    }
+
                     _context.Update(workshop);
                     await _context.SaveChangesAsync();
                 }

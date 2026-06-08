@@ -1,0 +1,78 @@
+@model FormeSoap.Models.BlogPost
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<!-- Hero Section for Blog Details -->
+<section class="products-hero" style="background-image: url('@(string.IsNullOrEmpty(Model.ThumbnailUrl) ? "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=1200&auto=format&fit=crop" : Model.ThumbnailUrl)'); height: 50vh;">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title" style="text-transform: uppercase;">@Model.Title</h1>
+        <p class="hero-subtitle">Ngày đăng: @Model.CreatedAt.ToString("dd/MM/yyyy")</p>
+    </div>
+</section>
+
+<style>
+    /* Minimalist Earthy Tones Theme - Pure CSS */
+    .blog-detail-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+        color: #3b3129; /* Nâu đất */
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .blog-content-wrapper {
+        width: 100%;
+    }
+
+    .blog-body {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #4a4036;
+    }
+
+    .blog-body img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 2rem 0;
+        display: block;
+    }
+
+    .blog-back-btn {
+        display: inline-block;
+        margin-top: 4rem;
+        padding: 0.8rem 2rem;
+        border: 1px solid #4a4036;
+        color: #4a4036;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .blog-back-btn:hover {
+        background-color: #4a4036;
+        color: #fcfbf9;
+    }
+    
+    .text-center {
+        text-align: center;
+    }
+</style>
+
+<div class="blog-detail-container">
+    <div class="blog-content-wrapper">
+        <div class="blog-body">
+            @Html.Raw(Model.Content)
+        </div>
+
+        <div class="text-center">
+            <a asp-action="Index" class="blog-back-btn">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

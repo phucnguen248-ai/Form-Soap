@@ -27,7 +27,7 @@
                 <td style="padding: 0.5rem;">@item.Description</td>
                 <td style="padding: 0.5rem;">
                     <a asp-action="Edit" asp-route-id="@item.Id" style="color: blue; margin-right: 10px;">Sửa</a>
-                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa?');">
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="confirmDelete(event, this, 'Bạn có chắc chắn muốn xóa danh mục này?');">
                         <button type="submit" style="color: red; background: none; border: none; padding: 0; cursor: pointer; font-size: 1rem; font-family: inherit;">Xóa</button>
                     </form>
                 </td>

@@ -29,21 +29,21 @@
     <!-- Add Session Form -->
     <div style="background: #fdfdfd; padding: 1.5rem; border: 1px solid #eaeaea; border-radius: 8px; margin-bottom: 3rem;">
         <h4 style="margin-bottom: 1rem; font-family: var(--font-heading);">Thêm ca học mới</h4>
-        <form asp-action="AddSession" method="post" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+        <form asp-action="AddSession" method="post" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
             <input type="hidden" name="workshopId" value="@Model.Id" />
             
-            <div style="flex: 2; min-width: 250px;">
+            <div>
                 <label for="startTime" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Thời gian bắt đầu *</label>
-                <input type="datetime-local" id="startTime" name="startTime" required style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px;" />
-            </div>
-            
-            <div style="flex: 1; min-width: 150px;">
-                <label for="maxParticipants" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Số người tối đa *</label>
-                <input type="number" id="maxParticipants" name="maxParticipants" required min="1" value="10" style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px;" />
+                <input type="datetime-local" id="startTime" name="startTime" required style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;" />
             </div>
             
             <div>
-                <button type="submit" style="background-color: #333; color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: 500;">Thêm</button>
+                <label for="maxParticipants" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Số người tối đa *</label>
+                <input type="number" id="maxParticipants" name="maxParticipants" required min="1" value="10" style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;" />
+            </div>
+            
+            <div>
+                <button type="submit" style="background-color: #333; color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: 500; width: 100%;">Thêm</button>
             </div>
         </form>
     </div>
@@ -87,7 +87,7 @@
                             }
                         </td>
                         <td style="padding: 1rem; text-align: center;">
-                            <form asp-action="DeleteSession" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa ca học này?');">
+                            <form asp-action="DeleteSession" method="post" style="display:inline;" onsubmit="confirmDelete(event, this, 'Bạn có chắc chắn muốn xóa ca học này?');">
                                 <input type="hidden" name="sessionId" value="@session.Id" />
                                 <button type="submit" style="color: red; background: none; border: none; padding: 0; cursor: pointer; font-size: 0.95rem;">Xóa</button>
                             </form>

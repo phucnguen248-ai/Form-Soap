@@ -102,18 +102,19 @@
     <h2 class="section-title">HOẠT ĐỘNG CỘNG ĐỒNG</h2>
     <p>Khám phá cách chúng tôi đồng hành cùng cộng đồng để tạo ra những khoảnh khắc thư giãn và bền vững qua từng sự kiện.</p>
     
-    <div class="image-gallery-3">
-        <div>
-            <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?q=80&w=400&auto=format&fit=crop" alt="Workshop 1" />
-            <div class="image-caption">Workshop làm xà phòng</div>
-        </div>
-        <div>
-            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=400&auto=format&fit=crop" alt="Workshop 2" />
-            <div class="image-caption">Chia sẻ nguyên liệu tự nhiên</div>
-        </div>
-        <div>
-            <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=400&auto=format&fit=crop" alt="Workshop 3" />
-            <div class="image-caption">Kết nối cộng đồng yêu môi trường</div>
-        </div>
+    <div class="image-gallery-3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+        @if (ViewBag.LatestBlogs != null)
+        {
+            foreach (var blog in (IEnumerable<FormeSoap.Models.BlogPost>)ViewBag.LatestBlogs)
+            {
+                <div style="text-align: left;">
+                    <a href="/Blog/Details/@blog.Id" style="display: block; overflow: hidden; border-radius: 8px; margin-bottom: 1rem;">
+                        <img src="@(string.IsNullOrEmpty(blog.ThumbnailUrl) ? "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?q=80&w=400&auto=format&fit=crop" : blog.ThumbnailUrl)" alt="@blog.Title" style="width: 100%; aspect-ratio: 20 / 9; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+                    </a>
+                    <div style="color: #8c837b; font-size: 0.85rem; margin-bottom: 0.5rem;">@blog.CreatedAt.ToString("dd/MM/yyyy")</div>
+                    <a href="/Blog/Details/@blog.Id" style="color: #333; text-decoration: none; font-weight: 500; font-size: 1.1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">@blog.Title</a>
+                </div>
+            }
+        }
     </div>
 </section>

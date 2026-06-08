@@ -17,6 +17,7 @@ namespace FormeSoap.Controllers
         public async Task<IActionResult> Index()
         {
             var products = await _context.Products.Include(p => p.Category).ToListAsync();
+            ViewBag.AllCategories = await _context.Categories.Select(c => c.Name).ToListAsync();
             return View(products);
         }
 

@@ -23,6 +23,12 @@
         </div>
 
         <div>
+            <label asp-for="PhoneNumber" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Số điện thoại</label>
+            <input asp-for="PhoneNumber" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
+            <span asp-validation-for="PhoneNumber" style="color: red; font-size: 0.8rem;"></span>
+        </div>
+
+        <div>
             <label asp-for="Password" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Mật khẩu</label>
             <input asp-for="Password" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" required />
             <span asp-validation-for="Password" style="color: red; font-size: 0.8rem;"></span>
@@ -41,3 +47,7 @@
         </div>
     </form>
 </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

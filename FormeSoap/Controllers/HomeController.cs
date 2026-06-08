@@ -24,6 +24,12 @@ namespace FormeSoap.Controllers
             var latestProducts = await _context.Products
                 .Where(p => p.IsActive)
                 .OrderByDescending(p => p.CreatedAt)
+                .Take(4)
+                .ToListAsync();
+
+            ViewBag.LatestBlogs = await _context.BlogPosts
+                .Where(b => b.IsPublished)
+                .OrderByDescending(b => b.CreatedAt)
                 .Take(3)
                 .ToListAsync();
             

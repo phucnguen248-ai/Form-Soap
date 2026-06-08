@@ -42,7 +42,7 @@
                     <td style="padding: 1rem; text-align: center;">
                         <a asp-action="ManageSessions" asp-route-workshopId="@item.Id" style="color: #d63384; margin-right: 15px; text-decoration: none; font-weight: 500;">Quản lý Slot</a>
                         <a asp-action="Edit" asp-route-id="@item.Id" style="color: #0066cc; margin-right: 15px; text-decoration: none;">Sửa</a>
-                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa Workshop này? Mọi dữ liệu ca học cũng sẽ bị xóa!');">
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="confirmDelete(event, this, 'Bạn có chắc chắn muốn xóa Workshop này? Mọi dữ liệu ca học cũng sẽ bị xóa!');">
                             <button type="submit" style="color: red; background: none; border: none; padding: 0; cursor: pointer; font-size: 1rem; font-family: inherit;">Xóa</button>
                         </form>
                     </td>

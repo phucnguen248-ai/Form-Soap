@@ -1,0 +1,66 @@
+@model FormeSoap.Models.BlogPost
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Bài viết Blog";
+}
+
+<div style="padding: 2rem; max-width: 1000px; margin: 0 auto;">
+    <h2 style="font-family: var(--font-heading); margin-bottom: 2rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem;">CHỈNH SỬA BÀI VIẾT</h2>
+
+    <a href="/Admin/AdminBlog/Index" style="display: inline-block; margin-bottom: 1.5rem; color: #333; text-decoration: none; font-weight: 500;">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
+    </a>
+
+    <div style="background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px;">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ThumbnailUrl" />
+            <input type="hidden" asp-for="CreatedAt" />
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label asp-for="Title" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Tiêu đề Bài viết *</label>
+                <input asp-for="Title" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;" />
+                <span asp-validation-for="Title" style="color: red;"></span>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label asp-for="Content" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Nội dung (hỗ trợ HTML) *</label>
+                <textarea asp-for="Content" required rows="15" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-family: monospace;"></textarea>
+                <span asp-validation-for="Content" style="color: red;"></span>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label asp-for="ThumbnailFile" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Tải lên Ảnh Bìa Mới (bỏ trống nếu giữ nguyên)</label>
+                <input asp-for="ThumbnailFile" type="file" accept=".png,.jpg,.jpeg" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;" onchange="previewImage(event)" />
+                <div style="margin-top: 1rem;">
+                    <p style="margin-bottom: 0.5rem; color: #666; font-size: 0.9rem;">Hình ảnh hiện tại / Xem trước:</p>
+                    <img id="imagePreview" src="@(string.IsNullOrEmpty(Model.ThumbnailUrl) ? "#" : Model.ThumbnailUrl)" alt="Image Preview" style="display: @(string.IsNullOrEmpty(Model.ThumbnailUrl) ? "none" : "block"); max-width: 300px; border-radius: 4px; border: 1px solid #ddd; object-fit: cover;" />
+                </div>
+                <span asp-validation-for="ThumbnailFile" style="color: red;"></span>
+            </div>
+
+            <div style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                <input asp-for="IsPublished" type="checkbox" style="width: 18px; height: 18px;" />
+                <label asp-for="IsPublished" style="font-weight: 500;">Xuất bản ngay (Published)</label>
+            </div>
+
+            <button type="submit" style="background-color: #333; color: white; border: none; padding: 1rem 2rem; font-size: 1rem; border-radius: 4px; cursor: pointer; width: 100%;">Lưu thay đổi</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function previewImage(event) {
+            var input = event.target;
+            if (input.files && input.files[0]) {
+                var output = document.getElementById('imagePreview');
+                output.src = URL.createObjectURL(input.files[0]);
+                output.style.display = 'block';
+                output.onload = function() {
+                    URL.revokeObjectURL(output.src) // free memory
+                }
+            }
+        }
+    </script>
+}

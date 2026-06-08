@@ -44,6 +44,7 @@ namespace FormeSoap.Controllers
                 {
                     FullName = model.FullName,
                     Email = model.Email,
+                    PhoneNumber = model.PhoneNumber,
                     Role = "Customer",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.Password)
                 };
@@ -60,8 +61,22 @@ namespace FormeSoap.Controllers
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
         {
+            if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
             ViewData["ReturnUrl"] = returnUrl;
-            return View();
+            var model = new LoginViewModel();
+
+            if (Request.Cookies["RememberedEmail"] != null)
+            {
+                model.Email = Request.Cookies["RememberedEmail"]!;
+                model.Password = Request.Cookies["RememberedPassword"] ?? "";
+                model.RememberMe = true;
+            }
+
+            return View(model);
         }
 
         [HttpPost]
@@ -95,6 +110,23 @@ namespace FormeSoap.Controllers
                         CookieAuthenticationDefaults.AuthenticationScheme, 
                         new ClaimsPrincipal(claimsIdentity), 
                         authProperties);
+
+                    if (model.RememberMe)
+                    {
+                        var cookieOptions = new Microsoft.AspNetCore.Http.CookieOptions
+                        {
+                            Expires = System.DateTime.Now.AddDays(30),
+                            HttpOnly = true,
+                            Secure = true
+                        };
+                        Response.Cookies.Append("RememberedEmail", model.Email, cookieOptions);
+                        Response.Cookies.Append("RememberedPassword", model.Password, cookieOptions);
+                    }
+                    else
+                    {
+                        Response.Cookies.Delete("RememberedEmail");
+                        Response.Cookies.Delete("RememberedPassword");
+                    }
 
                     if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     {

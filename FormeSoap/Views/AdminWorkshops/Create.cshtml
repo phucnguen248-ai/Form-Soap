@@ -12,7 +12,7 @@
     </a>
 
     <div style="background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px;">
-        <form asp-action="Create" method="post">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
             <div style="margin-bottom: 1.5rem;">
                 <label asp-for="Name" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Tên Workshop *</label>
                 <input asp-for="Name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" />
@@ -23,20 +23,24 @@
                 <textarea asp-for="Description" rows="4" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;"></textarea>
             </div>
 
-            <div style="display: flex; gap: 2rem; margin-bottom: 1.5rem;">
-                <div style="flex: 1;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 1.5rem;">
+                <div>
                     <label asp-for="Price" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Giá (VNĐ) (Bỏ trống nếu Miễn phí)</label>
-                    <input asp-for="Price" type="number" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" />
+                    <input asp-for="Price" type="number" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;" />
                 </div>
-                <div style="flex: 1;">
+                <div>
                     <label asp-for="DurationMinutes" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Thời lượng (phút) *</label>
-                    <input asp-for="DurationMinutes" type="number" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" />
+                    <input asp-for="DurationMinutes" type="number" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;" />
                 </div>
             </div>
 
             <div style="margin-bottom: 1.5rem;">
-                <label asp-for="ImageUrl" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">URL Hình ảnh</label>
-                <input asp-for="ImageUrl" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="/images/workshop1.jpg" />
+                <label asp-for="ImageFile" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Tải lên Hình ảnh</label>
+                <input asp-for="ImageFile" type="file" accept=".png,.jpg,.jpeg" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;" onchange="previewImage(event)" />
+                <div style="margin-top: 1rem;">
+                    <img id="imagePreview" src="#" alt="Image Preview" style="display: none; max-width: 200px; max-height: 200px; border-radius: 4px; border: 1px solid #ddd; object-fit: cover;" />
+                </div>
+                <span asp-validation-for="ImageFile" style="color: red;"></span>
             </div>
 
             <div style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
@@ -48,3 +52,19 @@
         </form>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        function previewImage(event) {
+            var input = event.target;
+            if (input.files && input.files[0]) {
+                var output = document.getElementById('imagePreview');
+                output.src = URL.createObjectURL(input.files[0]);
+                output.style.display = 'block';
+                output.onload = function() {
+                    URL.revokeObjectURL(output.src) // free memory
+                }
+            }
+        }
+    </script>
+}

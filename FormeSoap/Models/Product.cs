@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Http;
 
 namespace FormeSoap.Models
 {
@@ -18,6 +19,9 @@ namespace FormeSoap.Models
         
         public int StockQuantity { get; set; }
         public string? ImageUrl { get; set; }
+        
+        [NotMapped]
+        public IFormFile? ImageFile { get; set; }
         
         public bool IsPreOrder { get; set; } = false;
         

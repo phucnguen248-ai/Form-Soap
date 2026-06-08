@@ -28,6 +28,7 @@
                 <ul>
                     <li><a href="/Products">SẢN PHẨM</a></li>
                     <li><a href="/Workshops">ĐĂNG KÍ WORKSHOP</a></li>
+                    <li><a href="/Blog">GÓC CHIA SẺ</a></li>
                     <li><a href="/Home/About">VỀ FORMÉ SOAP</a></li>
                     <li><a href="/Home/Contact">LIÊN HỆ</a></li>
                     @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
@@ -84,6 +85,7 @@
     </footer>
 
     <script src="~/js/main.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             var toggle = document.getElementById("mobileMenuToggle");
@@ -94,6 +96,24 @@
                 });
             }
         });
+
+        function confirmDelete(event, formElement, textMessage) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Xác nhận xóa?',
+                text: textMessage,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Đồng ý xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    formElement.submit();
+                }
+            })
+        }
     </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

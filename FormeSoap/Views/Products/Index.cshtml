@@ -1,31 +1,211 @@
 @model IEnumerable<FormeSoap.Models.Product>
 
 @{
-    ViewData["Title"] = "Sản phẩm";
+    ViewData["Title"] = "Bộ Sưu Tập";
 }
 
-<div style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
-    <h1 class="section-title">SẢN PHẨM</h1>
+<section class="products-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">OUR COLLECTION</h1>
+        <p class="hero-subtitle">Tinh tuý từ thiên nhiên, nâng niu làn da bạn</p>
+    </div>
+</section>
 
-    <div class="product-grid">
-        @foreach (var item in Model) {
-            <div class="product-card">
-                @if (item.IsPreOrder)
+<div class="filter-section">
+    <div class="filter-container">
+        <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="productSearch" placeholder="Tìm kiếm sản phẩm..." />
+        </div>
+        <div class="filter-dropdowns">
+            <select id="categoryFilter" class="filter-select">
+                <option value="all">Tất cả danh mục</option>
+                @foreach (var cat in ViewBag.AllCategories)
                 {
-                    <span class="tag-new" style="background-color: #ffcc00; color: #1a1a1a;">PRE-ORDER</span>
+                    <option value="@cat">@cat</option>
                 }
-                <a asp-action="Details" asp-route-id="@item.Id">
-                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=400&auto=format&fit=crop" : item.ImageUrl)" alt="@item.Name" />
-                </a>
-                <div class="product-name">
-                    <a asp-action="Details" asp-route-id="@item.Id" style="color: inherit;">@item.Name</a>
-                </div>
-                <div class="product-price">@item.Price.ToString("N0") VNĐ</div>
-                <form asp-controller="Cart" asp-action="Add" method="post" style="margin-top: 1rem;">
-                    <input type="hidden" name="productId" value="@item.Id" />
-                    <button type="submit" class="btn-outline" style="width: 100%; padding: 0.5rem; font-size: 0.9rem; cursor: pointer;" @(item.StockQuantity <= 0 && !item.IsPreOrder ? "disabled" : "")>THÊM VÀO GIỎ</button>
-                </form>
-            </div>
-        }
+            </select>
+            <select id="skinTypeFilter" class="filter-select">
+                <option value="all">Mọi loại da</option>
+                @foreach (var skin in Model.Select(p => p.SkinType).Where(s => !string.IsNullOrEmpty(s)).Distinct())
+                {
+                    <option value="@skin">@skin</option>
+                }
+            </select>
+            <select id="ingredientFilter" class="filter-select">
+                <option value="all">Thành phần</option>
+                @foreach (var ing in Model.Select(p => p.ActiveIngredient).Where(i => !string.IsNullOrEmpty(i)).Distinct())
+                {
+                    <option value="@ing">@ing</option>
+                }
+            </select>
+            <select id="benefitFilter" class="filter-select">
+                <option value="all">Công dụng</option>
+                @foreach (var ben in Model.Select(p => p.Benefit).Where(b => !string.IsNullOrEmpty(b)).Distinct())
+                {
+                    <option value="@ben">@ben</option>
+                }
+            </select>
+        </div>
     </div>
 </div>
+
+<div class="products-container" style="padding: 2rem 2rem; max-width: 1200px; margin: 0 auto; min-height: 50vh;">
+    @foreach (var group in Model.GroupBy(p => p.Category?.Name ?? "Khác"))
+    {
+        var categoryProducts = group.ToList();
+        <div class="category-section" data-category-group="@group.Key">
+            <h2 class="category-heading">@group.Key</h2>
+            <div class="product-grid">
+                @for (int i = 0; i < categoryProducts.Count; i++)
+                {
+                    var item = categoryProducts[i];
+                    var isHidden = i >= 4 ? "d-none extra-product" : "";
+                    <div class="product-card @isHidden" data-name="@item.Name.ToLower()" data-category="@(item.Category?.Name)" data-skintype="@item.SkinType" data-ingredient="@item.ActiveIngredient" data-benefit="@item.Benefit">
+                        @if (item.IsPreOrder)
+                        {
+                            <span class="tag-new" style="background-color: #ffcc00; color: #1a1a1a;">PRE-ORDER</span>
+                        }
+                        <a asp-action="Details" asp-route-id="@item.Id" class="product-image-container">
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=400&auto=format&fit=crop" : item.ImageUrl)" alt="@item.Name" />
+                        </a>
+                        <div class="product-info">
+                            <div class="product-name">
+                                <a asp-action="Details" asp-route-id="@item.Id" style="color: inherit;">@item.Name</a>
+                            </div>
+                            <div class="product-price">@item.Price.ToString("N0") VNĐ</div>
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (categoryProducts.Count > 4)
+            {
+                <div class="view-more-container">
+                    <button class="btn-view-more" onclick="toggleViewMore(this)">Xem thêm</button>
+                </div>
+            }
+        </div>
+    }
+    
+    <div id="noResultsMessage" class="d-none" style="text-align: center; padding: 4rem 0; color: #666;">
+        <i class="fa-solid fa-box-open" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+        <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleViewMore(btn) {
+            const section = btn.closest('.category-section');
+            const hiddenProducts = section.querySelectorAll('.extra-product');
+            const isExpanding = btn.textContent === 'Xem thêm';
+            
+            hiddenProducts.forEach(p => {
+                if (isExpanding) {
+                    p.classList.remove('d-none');
+                    applyFiltersToProduct(p);
+                } else {
+                    p.classList.add('d-none');
+                }
+            });
+            
+            btn.textContent = isExpanding ? 'Thu gọn' : 'Xem thêm';
+        }
+
+        const searchInput = document.getElementById('productSearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const skinTypeFilter = document.getElementById('skinTypeFilter');
+        const ingredientFilter = document.getElementById('ingredientFilter');
+        const benefitFilter = document.getElementById('benefitFilter');
+        
+        function applyFiltersToProduct(card) {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedCategory = categoryFilter.value;
+            const selectedSkin = skinTypeFilter.value;
+            const selectedIngredient = ingredientFilter.value;
+            const selectedBenefit = benefitFilter.value;
+            
+            const name = card.getAttribute('data-name') || '';
+            const cat = card.getAttribute('data-category') || '';
+            const skin = card.getAttribute('data-skintype') || '';
+            const ingredient = card.getAttribute('data-ingredient') || '';
+            const benefit = card.getAttribute('data-benefit') || '';
+            
+            const matchSearch = name.includes(searchTerm);
+            const matchCat = selectedCategory === 'all' || cat === selectedCategory;
+            const matchSkin = selectedSkin === 'all' || skin === selectedSkin;
+            const matchIngredient = selectedIngredient === 'all' || ingredient === selectedIngredient;
+            const matchBenefit = selectedBenefit === 'all' || benefit === selectedBenefit;
+            
+            if (matchSearch && matchCat && matchSkin && matchIngredient && matchBenefit) {
+                card.style.display = '';
+                return true;
+            } else {
+                card.style.display = 'none';
+                return false;
+            }
+        }
+
+        function filterProducts() {
+            const sections = document.querySelectorAll('.category-section');
+            let totalVisible = 0;
+            
+            const isFilteringActive = searchInput.value.trim() !== '' 
+                                    || categoryFilter.value !== 'all' 
+                                    || skinTypeFilter.value !== 'all'
+                                    || ingredientFilter.value !== 'all'
+                                    || benefitFilter.value !== 'all';
+            
+            sections.forEach(section => {
+                const cards = section.querySelectorAll('.product-card');
+                let visibleInSection = 0;
+                
+                cards.forEach(card => {
+                    if (isFilteringActive) {
+                        card.classList.remove('d-none');
+                        card.classList.add('filtering-active');
+                    } else if (card.classList.contains('filtering-active')) {
+                        card.classList.remove('filtering-active');
+                        if (card.classList.contains('extra-product') && section.querySelector('.btn-view-more')?.textContent === 'Xem thêm') {
+                            card.classList.add('d-none');
+                        }
+                    }
+                    
+                    if (!card.classList.contains('d-none')) {
+                        if (applyFiltersToProduct(card)) {
+                            visibleInSection++;
+                        }
+                    } else {
+                        card.style.display = ''; 
+                    }
+                });
+                
+                const viewMoreBtn = section.querySelector('.view-more-container');
+                if (viewMoreBtn) {
+                    viewMoreBtn.style.display = isFilteringActive ? 'none' : '';
+                }
+                
+                if (visibleInSection === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = '';
+                    totalVisible += visibleInSection;
+                }
+            });
+            
+            const noResults = document.getElementById('noResultsMessage');
+            if (totalVisible === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        }
+
+        searchInput.addEventListener('input', filterProducts);
+        categoryFilter.addEventListener('change', filterProducts);
+        skinTypeFilter.addEventListener('change', filterProducts);
+        ingredientFilter.addEventListener('change', filterProducts);
+        benefitFilter.addEventListener('change', filterProducts);
+    </script>
+}
