@@ -24,6 +24,18 @@ namespace FormeSoap.Models
         public string ShippingAddress { get; set; } = string.Empty;
         public string PaymentMethod { get; set; } = "COD";
         
+        // PayOS Fields
+        public string? CheckoutUrl { get; set; }
+        public string? PaymentLinkId { get; set; }
+        public DateTime? PaymentExpiredAt { get; set; }
+        public bool IsPaid { get; set; } = false;
+        
+        // Voucher Fields
+        public string? AppliedVoucherCode { get; set; }
+        
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal DiscountAmount { get; set; }
+        
         public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
     }
 }

@@ -19,6 +19,9 @@ namespace FormeSoap.Data
         public DbSet<WorkshopSession> WorkshopSessions { get; set; } = null!;
         public DbSet<WorkshopBooking> WorkshopBookings { get; set; } = null!;
         public DbSet<BlogPost> BlogPosts { get; set; } = null!;
+        public DbSet<PageImage> PageImages { get; set; } = null!;
+        public DbSet<Voucher> Vouchers { get; set; } = null!;
+        public DbSet<UserVoucher> UserVouchers { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -59,6 +62,14 @@ namespace FormeSoap.Data
                 .WithMany()
                 .HasForeignKey(wb => wb.UserId)
                 .IsRequired(false);
+
+            modelBuilder.Entity<Voucher>()
+                .HasIndex(v => v.Code)
+                .IsUnique();
+
+            modelBuilder.Entity<UserVoucher>()
+                .HasIndex(uv => new { uv.UserId, uv.VoucherId })
+                .IsUnique();
         }
     }
 }

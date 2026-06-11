@@ -4,21 +4,23 @@
 
 <style>
     .contact-container {
-        max-width: 1200px;
-        margin: 4rem auto 6rem auto;
+        max-width: 1400px;
+        margin: 6rem auto 8rem auto;
         padding: 0 2rem;
     }
 
     .contact-header {
         text-align: center;
-        margin-bottom: 4rem;
+        margin-bottom: 5rem;
     }
 
     .contact-header h1 {
-        font-family: var(--font-heading, 'Playfair Display', serif);
-        font-size: 3rem;
+        font-family: var(--font-heading);
+        font-size: 3.5rem;
+        font-weight: 400;
         margin-bottom: 1rem;
-        color: #333;
+        color: var(--color-primary);
+        letter-spacing: 2px;
     }
 
     .contact-header p {
@@ -26,12 +28,13 @@
         font-size: 1.1rem;
         max-width: 600px;
         margin: 0 auto;
+        line-height: 1.8;
     }
 
     .contact-layout {
         display: flex;
         flex-wrap: wrap;
-        gap: 4rem;
+        gap: 6rem;
     }
 
     /* Left Column: Info & Map */
@@ -43,21 +46,28 @@
     .info-item {
         display: flex;
         align-items: flex-start;
-        gap: 1rem;
-        margin-bottom: 2rem;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
     }
 
     .info-icon {
         font-size: 1.5rem;
-        color: #d63384;
+        color: var(--color-accent);
         margin-top: 0.2rem;
+        width: 50px;
+        height: 50px;
+        background: rgba(196, 164, 130, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
     }
 
     .info-text h4 {
-        font-family: var(--font-heading, 'Playfair Display', serif);
-        font-size: 1.2rem;
+        font-family: var(--font-heading);
+        font-size: 1.3rem;
         margin-bottom: 0.5rem;
-        color: #333;
+        color: var(--color-primary);
     }
 
     .info-text p {
@@ -68,61 +78,65 @@
     .map-placeholder {
         width: 100%;
         aspect-ratio: 16/9;
-        background-color: #e0e0e0;
-        border-radius: 8px;
+        background-color: var(--color-surface);
+        border-radius: var(--radius-md);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #777;
+        color: #999;
         font-weight: 500;
         margin-top: 3rem;
-        border: 1px dashed #bbb;
+        border: 1px dashed var(--color-border);
     }
 
     /* Right Column: Form */
     .contact-form-container {
         flex: 1;
         min-width: 300px;
-        background: #fdfdfd;
-        padding: 3rem;
-        border: 1px solid #eaeaea;
-        border-radius: 8px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        background: var(--color-surface);
+        padding: 4rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-soft);
     }
 
     .contact-form-container h3 {
-        font-family: var(--font-heading, 'Playfair Display', serif);
-        font-size: 1.8rem;
-        margin-bottom: 2rem;
-        color: #333;
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        margin-bottom: 2.5rem;
+        color: var(--color-primary);
+        font-weight: 500;
     }
 
     .form-group {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.8rem;
     }
 
     .form-group label {
         display: block;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.8rem;
         color: #555;
         font-weight: 500;
+        font-size: 0.95rem;
     }
 
     .form-control {
         width: 100%;
-        padding: 0.8rem 1rem;
-        border: 1px solid #ddd;
-        border-radius: 4px;
+        padding: 1rem 1.2rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
         font-family: inherit;
         font-size: 1rem;
-        color: #333;
+        color: var(--color-primary);
         background-color: #fff;
-        transition: border-color 0.3s ease;
+        transition: var(--transition);
+        box-sizing: border-box;
     }
 
     .form-control:focus {
         outline: none;
-        border-color: #d63384;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 3px rgba(196, 164, 130, 0.1);
     }
 
     textarea.form-control {
@@ -131,31 +145,30 @@
     }
 
     .btn-submit {
-        background-color: #333;
+        background-color: var(--color-primary);
         color: white;
         border: none;
-        padding: 1rem 2rem;
-        font-size: 1rem;
+        padding: 1.2rem 2rem;
+        font-size: 0.95rem;
         font-weight: 600;
-        letter-spacing: 1px;
-        border-radius: 4px;
+        letter-spacing: 2px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
         width: 100%;
-        transition: background-color 0.3s ease;
+        transition: var(--transition);
         text-transform: uppercase;
+        margin-top: 1rem;
     }
 
     .btn-submit:hover {
-        background-color: #d63384;
+        background-color: var(--color-accent);
+        transform: translateY(-2px);
     }
 
     @@media (max-width: 768px) {
-        .contact-layout {
-            gap: 2rem;
-        }
-        .contact-form-container {
-            padding: 2rem;
-        }
+        .contact-layout { gap: 3rem; }
+        .contact-form-container { padding: 2rem; }
+        .contact-header h1 { font-size: 2.8rem; }
     }
 </style>
 

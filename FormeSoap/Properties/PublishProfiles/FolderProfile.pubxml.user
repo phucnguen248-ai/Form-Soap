@@ -3,7 +3,7 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>E:\.NET_code\FormeSoap\FormeSoap\bin\Release\net8.0\publish\</_PublishTargetUrl>
-    <History>True|2026-06-06T06:54:25.1336003Z||;</History>
+    <History>True|2026-06-08T16:38:21.8197653Z||;True|2026-06-08T17:41:51.4550379+07:00||;True|2026-06-06T13:54:25.1336003+07:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
 </Project>

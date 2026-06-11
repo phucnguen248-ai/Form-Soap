@@ -4,7 +4,7 @@
     ViewData["Title"] = "Bộ Sưu Tập";
 }
 
-<section class="products-hero">
+<section class="products-hero" style="background-image: url('@ImageManager.GetImage("PRODUCTS_HERO_BANNER")');">
     <div class="hero-overlay"></div>
     <div class="hero-content">
         <h1 class="hero-title">OUR COLLECTION</h1>
@@ -65,10 +65,10 @@
                     <div class="product-card @isHidden" data-name="@item.Name.ToLower()" data-category="@(item.Category?.Name)" data-skintype="@item.SkinType" data-ingredient="@item.ActiveIngredient" data-benefit="@item.Benefit">
                         @if (item.IsPreOrder)
                         {
-                            <span class="tag-new" style="background-color: #ffcc00; color: #1a1a1a;">PRE-ORDER</span>
+                            <span class="tag-new" style="background-color: var(--color-accent); color: #fff;">PRE-ORDER</span>
                         }
                         <a asp-action="Details" asp-route-id="@item.Id" class="product-image-container">
-                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=400&auto=format&fit=crop" : item.ImageUrl)" alt="@item.Name" />
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? ImageManager.GetImage("FALLBACK_PRODUCT_IMAGE") : item.ImageUrl)" alt="@item.Name" />
                         </a>
                         <div class="product-info">
                             <div class="product-name">

@@ -6,7 +6,7 @@
 <div style="padding: 4rem 2rem; max-width: 1000px; margin: 0 auto;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <h2 class="section-title" style="margin: 0; text-align: left;">ĐƠN HÀNG #@Model.Id</h2>
-        <span style="background: #e8f5e9; color: #2e7d32; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 500;">@Model.Status</span>
+        <span id="order-status" style="background: #e8f5e9; color: #2e7d32; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 500;">@Model.Status</span>
     </div>
 
     <div style="display: flex; gap: 4rem; flex-wrap: wrap;">
@@ -39,7 +39,7 @@
                         var itemTotal = item.Quantity * item.Price;
                         <tr style="border-bottom: 1px dashed #eaeaea;">
                             <td style="padding: 1rem 0; display: flex; align-items: center; gap: 1rem;">
-                                <img src="@(string.IsNullOrEmpty(item.Product.ImageUrl) ? "/images/Banner.png" : item.Product.ImageUrl)" alt="@item.Product.Name" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
+                                <img src="@(string.IsNullOrEmpty(item.Product.ImageUrl) ? ImageManager.GetImage("FALLBACK_GENERAL_IMAGE") : item.Product.ImageUrl)" alt="@item.Product.Name" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
                                 <span style="font-weight: 500;">@item.Product.Name</span>
                             </td>
                             <td style="padding: 1rem 0; text-align: center;">@item.Quantity</td>
@@ -56,3 +56,42 @@
         </div>
     </div>
 </div>
+
+@if (Model.PaymentMethod == "PayOS" && Model.Status == "Pending")
+{
+    var isExpired = Model.PaymentExpiredAt.HasValue && Model.PaymentExpiredAt.Value <= DateTime.UtcNow;
+    <div style="text-align: center; margin-top: 2rem;">
+        @if (!isExpired && !string.IsNullOrEmpty(Model.CheckoutUrl))
+        {
+            <a href="@Model.CheckoutUrl" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">Thanh toán ngay (Quét mã QR)</a>
+            <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">Mã thanh toán sẽ hết hạn vào: @Model.PaymentExpiredAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+        }
+        else if (isExpired)
+        {
+            <p style="color: red; font-weight: bold;">Mã thanh toán đã hết hạn.</p>
+        }
+    </div>
+
+    @if (!isExpired)
+    {
+        <script>
+            let orderId = @Model.Id;
+            let pollingInterval = setInterval(() => {
+                fetch(`/Orders/Status/${orderId}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.isPaid || data.status === 'Paid') {
+                            clearInterval(pollingInterval);
+                            document.getElementById('order-status').innerText = 'Paid';
+                            alert('Thanh toán thành công! Cảm ơn bạn.');
+                            window.location.reload();
+                        } else if (data.status === 'Expired') {
+                            clearInterval(pollingInterval);
+                            window.location.reload();
+                        }
+                    })
+                    .catch(err => console.error(err));
+            }, 5000);
+        </script>
+    }
+}

@@ -9,15 +9,15 @@
     <div class="slider-container">
         <!-- Slide 1 -->
         <div class="slide active">
-            <img src="/images/Banner.png" alt="Formé Soap Banner 1" />
+            <img src="@ImageManager.GetImage("HOME_HERO_BANNER_1")" alt="Formé Soap Banner 1" />
         </div>
         <!-- Slide 2 -->
         <div class="slide">
-            <img src="/images/Banner2.png" alt="Formé Soap Banner 2" />
+            <img src="@ImageManager.GetImage("HOME_HERO_BANNER_2")" alt="Formé Soap Banner 2" />
         </div>
         <!-- Slide 3 -->
         <div class="slide">
-            <img src="/images/Banner3.png" alt="Formé Soap Banner 3" />
+            <img src="@ImageManager.GetImage("HOME_HERO_BANNER_3")" alt="Formé Soap Banner 3" />
         </div>
         
 
@@ -36,19 +36,20 @@
     <p>FORMÉ SOAP là một kế hoạch kinh doanh sáng tạo tập trung vào sản xuất xà phòng thủ công từ các nguyên liệu tự nhiên, kết hợp các yếu tố trang trí thẩm mỹ và cung cấp các workshop trải nghiệm.</p>
     
     <div class="image-gallery-4">
-        <img src="/images/whoweare.png" alt="Soap 1" />
-        <img src="/images/whoweare.png" alt="Soap 2" />
-        <img src="/images/whoweare.png" alt="Soap 3" />
-        <img src="/images/whoweare.png" alt="Soap 4" />
+        <img src="@ImageManager.GetImage("HOME_WHO_WE_ARE_1")" alt="Soap 1" />
+        <img src="@ImageManager.GetImage("HOME_WHO_WE_ARE_2")" alt="Soap 2" />
+        <img src="@ImageManager.GetImage("HOME_WHO_WE_ARE_3")" alt="Soap 3" />
+        <img src="@ImageManager.GetImage("HOME_WHO_WE_ARE_4")" alt="Soap 4" />
     </div>
 
     <a href="/Home/About" class="btn-primary" style="text-decoration: none; display: inline-block;">ABOUT US</a>
 </section>
 
-<!-- What We Do -->
 <section class="what-we-do" id="what-we-do">
-    <h2 class="section-title">WHAT WE DO</h2>
-    <p>Không chỉ đơn thuần là một sản phẩm xà phòng, chúng tôi mang đến cho khách hàng cơ hội tạo ra những "tác phẩm nghệ thuật" riêng biệt.</p>
+    <div class="what-we-do-container">
+        <h2 class="section-title">WHAT WE DO</h2>
+        <p>"Không chỉ đơn thuần là một sản phẩm xà phòng, chúng tôi mang đến cho khách hàng cơ hội tạo ra những tác phẩm nghệ thuật riêng biệt."</p>
+    </div>
 </section>
 
 <!-- New Products -->
@@ -63,7 +64,7 @@
                 <div class="product-card">
                     <span class="tag-new">NEW</span>
                     <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" style="text-decoration: none; color: inherit; display: block;">
-                        <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/new_product.png" : item.ImageUrl)" alt="@item.Name" />
+                        <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? ImageManager.GetImage("FALLBACK_PRODUCT_IMAGE") : item.ImageUrl)" alt="@item.Name" />
                         <div class="product-name">@item.Name</div>
                         <div class="product-price">@item.Price.ToString("N0") VNĐ</div>
                     </a>
@@ -73,12 +74,11 @@
     </div>
 
     <div class="promo-section">
-        <div class="badge-offer">
-            <span>20% Off Your</span>
+        <div class="promo-text">
+            <span>20% Off Your</span><br/>
             First Order
-            <span style="font-size: 0.6rem; display:block; margin-top:5px;">SPECIAL</span>
         </div>
-        <a href="/Products" class="btn-outline" style="text-decoration: none; display: inline-block; box-sizing: border-box;">ĐẾN CỬA HÀNG ></a>
+        <a href="/Products" class="btn-primary">Khám phá ngay</a>
     </div>
 </section>
 
@@ -93,7 +93,7 @@
         <p style="font-style: italic; margin-top: 1.5rem;">"Formed with care" – Được tạo ra một cách cẩn thận.</p>
     </div>
     <div class="story-image">
-        <img src="/images/brand_story.png" alt="Brand Story Bathroom" />
+        <img src="@ImageManager.GetImage("HOME_BRAND_STORY")" alt="Brand Story Bathroom" />
     </div>
 </section>
 
@@ -108,11 +108,11 @@
             foreach (var blog in (IEnumerable<FormeSoap.Models.BlogPost>)ViewBag.LatestBlogs)
             {
                 <div style="text-align: left;">
-                    <a href="/Blog/Details/@blog.Id" style="display: block; overflow: hidden; border-radius: 8px; margin-bottom: 1rem;">
-                        <img src="@(string.IsNullOrEmpty(blog.ThumbnailUrl) ? "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?q=80&w=400&auto=format&fit=crop" : blog.ThumbnailUrl)" alt="@blog.Title" style="width: 100%; aspect-ratio: 20 / 9; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+                    <a href="/Blog/Details/@blog.Id" style="display: block; overflow: hidden; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <img src="@(string.IsNullOrEmpty(blog.ThumbnailUrl) ? ImageManager.GetImage("FALLBACK_BLOG_IMAGE") : blog.ThumbnailUrl)" alt="@blog.Title" style="width: 100%; aspect-ratio: 20 / 9; object-fit: cover; transition: var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
                     </a>
-                    <div style="color: #8c837b; font-size: 0.85rem; margin-bottom: 0.5rem;">@blog.CreatedAt.ToString("dd/MM/yyyy")</div>
-                    <a href="/Blog/Details/@blog.Id" style="color: #333; text-decoration: none; font-weight: 500; font-size: 1.1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">@blog.Title</a>
+                    <div style="color: var(--color-accent); font-size: 0.85rem; margin-bottom: 0.5rem; letter-spacing: 1px;">@blog.CreatedAt.ToString("dd/MM/yyyy")</div>
+                    <a href="/Blog/Details/@blog.Id" style="color: var(--color-primary); text-decoration: none; font-weight: 500; font-size: 1.2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">@blog.Title</a>
                 </div>
             }
         }

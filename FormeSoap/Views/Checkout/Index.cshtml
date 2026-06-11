@@ -1,4 +1,4 @@
-@model FormeSoap.Models.Order
+@model FormeSoap.Models.ViewModels.CheckoutViewModel
 @{
     ViewData["Title"] = "Thanh toán";
     var cart = ViewBag.Cart as List<FormeSoap.Models.ViewModels.CartItem>;
@@ -32,13 +32,39 @@
             
             <div>
                 <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Địa chỉ giao hàng</label>
-                <textarea name="shippingAddress" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; min-height: 100px;" placeholder="Nhập địa chỉ nhận hàng chi tiết của bạn...">@Model.ShippingAddress</textarea>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                    <select id="Province" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; background: #fff;">
+                        <option value="">Chọn Tỉnh/Thành phố</option>
+                    </select>
+
+                    <select id="District" required disabled style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; background: #f9f9f9; cursor: not-allowed;">
+                        <option value="">Chọn Quận/Huyện</option>
+                    </select>
+
+                    <select id="Ward" required disabled style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; background: #f9f9f9; cursor: not-allowed;">
+                        <option value="">Chọn Phường/Xã</option>
+                    </select>
+                </div>
+
+                <input type="hidden" id="ProvinceName" name="ProvinceName" value="@Model.ProvinceName" />
+                <input type="hidden" id="DistrictName" name="DistrictName" value="@Model.DistrictName" />
+                <input type="hidden" id="WardName" name="WardName" value="@Model.WardName" />
+
+                <input type="text" name="DetailAddress" value="@Model.DetailAddress" required style="width: 100%; padding: 0.8rem; background: #fff; border: 1px solid #ddd; border-radius: 4px;" placeholder="Số nhà, tên đường, tòa nhà..." />
             </div>
             
             <div>
                 <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Phương thức thanh toán</label>
-                <div style="padding: 1rem; border: 1px solid #ddd; border-radius: 4px; background: #fafafa;">
-                    <input type="radio" checked id="cod" /> <label for="cod" style="cursor: pointer; font-weight: 500;">Thanh toán khi nhận hàng (COD)</label>
+                <div style="padding: 1rem; border: 1px solid #ddd; border-radius: 4px; background: #fafafa; display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <input type="radio" checked id="cod" name="PaymentMethod" value="COD" /> 
+                        <label for="cod" style="cursor: pointer; font-weight: 500;">Thanh toán khi nhận hàng (COD)</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="payos" name="PaymentMethod" value="PayOS" /> 
+                        <label for="payos" style="cursor: pointer; font-weight: 500;">Thanh toán quét mã QR (PayOS)</label>
+                    </div>
                 </div>
             </div>
 
@@ -56,7 +82,7 @@
                 {
                     <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding-bottom: 1rem;">
                         <div style="display: flex; gap: 1rem; align-items: center;">
-                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/Banner.png" : item.ImageUrl)" alt="@item.ProductName" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? ImageManager.GetImage("FALLBACK_GENERAL_IMAGE") : item.ImageUrl)" alt="@item.ProductName" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
                             <div>
                                 <div style="font-weight: 500;">@item.ProductName</div>
                                 <div style="font-size: 0.85rem; color: #666;">Số lượng: @item.Quantity</div>
@@ -68,9 +94,177 @@
             }
         </div>
         
-        <div style="display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #333;">
+        <div style="margin-top: 1.5rem; border-top: 1px dashed #ddd; padding-top: 1.5rem;">
+            <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="voucherCodeInput" placeholder="Nhập mã giảm giá..." style="flex: 1; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; text-transform: uppercase;" />
+                <button type="button" id="btnApplyVoucher" class="btn btn-dark" style="padding: 0 1.5rem;">ÁP DỤNG</button>
+            </div>
+            <div id="voucherMessage" style="margin-top: 0.5rem; font-size: 0.9rem;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; color: #555;">
+            <span>Tạm tính</span>
+            <span>@total.ToString("N0") VNĐ</span>
+        </div>
+        
+        <div id="discountRow" style="display: none; justify-content: space-between; margin-top: 0.5rem; color: #d63384;">
+            <span>Giảm giá</span>
+            <span id="discountValue">-0 VNĐ</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #333;">
             <strong style="font-size: 1.2rem;">TỔNG CỘNG</strong>
-            <strong style="font-size: 1.2rem; color: #d63384;">@total.ToString("N0") VNĐ</strong>
+            <strong style="font-size: 1.2rem; color: #d63384;" id="finalTotal">@total.ToString("N0") VNĐ</strong>
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const provinceSelect = document.getElementById("Province");
+        const districtSelect = document.getElementById("District");
+        const wardSelect = document.getElementById("Ward");
+
+        const provinceNameInput = document.getElementById("ProvinceName");
+        const districtNameInput = document.getElementById("DistrictName");
+        const wardNameInput = document.getElementById("WardName");
+
+        // Fetch provinces on load
+        fetch("https://provinces.open-api.vn/api/p/")
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(province => {
+                    const option = document.createElement("option");
+                    option.value = province.code;
+                    option.textContent = province.name;
+                    provinceSelect.appendChild(option);
+                });
+            })
+            .catch(error => console.error("Error loading provinces:", error));
+
+        // When province changes
+        provinceSelect.addEventListener("change", function() {
+            const provinceCode = this.value;
+            provinceNameInput.value = this.options[this.selectedIndex].text;
+            
+            // Reset and lock district & ward
+            districtSelect.innerHTML = '<option value="">Chọn Quận/Huyện</option>';
+            districtSelect.disabled = true;
+            districtSelect.style.background = "#f9f9f9";
+            districtSelect.style.cursor = "not-allowed";
+            districtNameInput.value = "";
+
+            wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+            wardSelect.disabled = true;
+            wardSelect.style.background = "#f9f9f9";
+            wardSelect.style.cursor = "not-allowed";
+            wardNameInput.value = "";
+
+            if (provinceCode) {
+                fetch(`https://provinces.open-api.vn/api/p/${provinceCode}?depth=2`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.districts.forEach(district => {
+                            const option = document.createElement("option");
+                            option.value = district.code;
+                            option.textContent = district.name;
+                            districtSelect.appendChild(option);
+                        });
+                        districtSelect.disabled = false;
+                        districtSelect.style.background = "#fff";
+                        districtSelect.style.cursor = "pointer";
+                    })
+                    .catch(error => console.error("Error loading districts:", error));
+            }
+        });
+
+        // When district changes
+        districtSelect.addEventListener("change", function() {
+            const districtCode = this.value;
+            districtNameInput.value = this.options[this.selectedIndex].text;
+
+            // Reset and lock ward
+            wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+            wardSelect.disabled = true;
+            wardSelect.style.background = "#f9f9f9";
+            wardSelect.style.cursor = "not-allowed";
+            wardNameInput.value = "";
+
+            if (districtCode) {
+                fetch(`https://provinces.open-api.vn/api/d/${districtCode}?depth=2`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.wards.forEach(ward => {
+                            const option = document.createElement("option");
+                            option.value = ward.code;
+                            option.textContent = ward.name;
+                            wardSelect.appendChild(option);
+                        });
+                        wardSelect.disabled = false;
+                        wardSelect.style.background = "#fff";
+                        wardSelect.style.cursor = "pointer";
+                    })
+                    .catch(error => console.error("Error loading wards:", error));
+            }
+        });
+
+        // When ward changes
+        wardSelect.addEventListener("change", function() {
+            wardNameInput.value = this.options[this.selectedIndex].text;
+        });
+
+        // Voucher Logic
+        const btnApplyVoucher = document.getElementById("btnApplyVoucher");
+        const voucherCodeInput = document.getElementById("voucherCodeInput");
+        const voucherMessage = document.getElementById("voucherMessage");
+        const discountRow = document.getElementById("discountRow");
+        const discountValue = document.getElementById("discountValue");
+        const finalTotal = document.getElementById("finalTotal");
+
+        btnApplyVoucher.addEventListener("click", function() {
+            const code = voucherCodeInput.value.trim();
+            if (!code) {
+                voucherMessage.textContent = "Vui lòng nhập mã giảm giá.";
+                voucherMessage.style.color = "red";
+                return;
+            }
+
+            btnApplyVoucher.disabled = true;
+            btnApplyVoucher.textContent = "ĐANG XỬ LÝ...";
+
+            fetch('/Checkout/ApplyVoucher', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ Code: code })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    voucherMessage.textContent = "Áp dụng mã giảm giá thành công!";
+                    voucherMessage.style.color = "green";
+                    
+                    discountRow.style.display = "flex";
+                    discountValue.textContent = "-" + data.discountAmount.toLocaleString('vi-VN') + " VNĐ";
+                    finalTotal.textContent = data.newTotal.toLocaleString('vi-VN') + " VNĐ";
+                } else {
+                    voucherMessage.textContent = data.message;
+                    voucherMessage.style.color = "red";
+                    
+                    discountRow.style.display = "none";
+                    finalTotal.textContent = "@total.ToString("N0") VNĐ";
+                }
+            })
+            .catch(error => {
+                console.error("Error applying voucher:", error);
+                voucherMessage.textContent = "Có lỗi xảy ra, vui lòng thử lại sau.";
+                voucherMessage.style.color = "red";
+            })
+            .finally(() => {
+                btnApplyVoucher.disabled = false;
+                btnApplyVoucher.textContent = "ÁP DỤNG";
+            });
+        });
+    });
+</script>

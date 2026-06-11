@@ -1,10 +1,17 @@
+@using Microsoft.AspNetCore.Http
+@using FormeSoap.Extensions
+@using FormeSoap.Models.ViewModels
+@{
+    var sessionCart = Context.Session.Get<List<CartItem>>("Cart");
+    int cartCount = sessionCart != null ? sessionCart.Sum(c => c.Quantity) : 0;
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - FORMÉ SOAP</title>
-    
+    <link rel="icon" type="image/png" href="~/images/favicon.png" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +45,15 @@
                 </ul>
             </nav>
             <div class="header-icons">
-                <a href="/Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="/Cart" aria-label="Cart" style="position: relative; margin-right: 10px;">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    @if (cartCount > 0)
+                    {
+                        <span style="position: absolute; top: -8px; right: -12px; background: #d63384; color: white; border-radius: 50%; font-size: 0.7rem; padding: 2px 6px; font-weight: bold; line-height: 1;">
+                            @cartCount
+                        </span>
+                    }
+                </a>
                 @if (User.Identity != null && User.Identity.IsAuthenticated)
                 {
                     <a href="/Account/Profile" aria-label="User Account" title="Hồ sơ cá nhân"><i class="fa-regular fa-user"></i></a>
@@ -81,6 +96,9 @@
                     <li><a href="#">Blog</a></li>
                 </ul>
             </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Formé Soap. All rights reserved.</p>
         </div>
     </footer>
 

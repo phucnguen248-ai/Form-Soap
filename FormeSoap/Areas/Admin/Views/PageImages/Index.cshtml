@@ -1,0 +1,52 @@
+@model IEnumerable<FormeSoap.Models.PageImage>
+
+@{
+    ViewData["Title"] = "Quản lý hình ảnh tĩnh";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // The user's Admin dashboard uses _Layout with authorize condition usually
+}
+
+<div style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="font-family: var(--font-heading); margin: 0;">Quản lý hình ảnh tĩnh</h1>
+        <a href="/Admin/Index" class="btn-secondary" style="text-decoration: none; display: inline-block;">Quay lại Dashboard</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div style="background-color: #d4edda; color: #155724; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; border: 1px solid #c3e6cb;">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div style="background: #fff; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f8f9fa; border-bottom: 2px solid #eaeaea; text-align: left;">
+                    <th style="padding: 1rem;">Ảnh hiện tại</th>
+                    <th style="padding: 1rem;">Tên khối ảnh (Page Name)</th>
+                    <th style="padding: 1rem;">Mã vị trí (Page Key)</th>
+                    <th style="padding: 1rem;">Cập nhật lần cuối</th>
+                    <th style="padding: 1rem; text-align: center;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr style="border-bottom: 1px solid #eaeaea;">
+                        <td style="padding: 1rem;">
+                            <img src="@item.ImageUrl" alt="@item.PageName" style="width: 120px; height: 60px; object-fit: contain; background: #f0f0f0; border-radius: 4px;" />
+                        </td>
+                        <td style="padding: 1rem; font-weight: 500;">@item.PageName</td>
+                        <td style="padding: 1rem; font-family: monospace; color: #666;">@item.PageKey</td>
+                        <td style="padding: 1rem;">@item.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <a asp-action="Edit" asp-route-id="@item.PageKey" style="display: inline-block; padding: 0.5rem 1rem; background: #333; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem;">
+                                <i class="fa-solid fa-pen-to-square"></i> Cập nhật
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

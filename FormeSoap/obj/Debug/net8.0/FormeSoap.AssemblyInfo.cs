@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FormeSoap")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f24475766916eba536166edad035d9af929d2c6a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+453f91eddc20f7c760c9fc7c1d9d857ac6e0f1e3")]
 [assembly: System.Reflection.AssemblyProductAttribute("FormeSoap")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FormeSoap")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

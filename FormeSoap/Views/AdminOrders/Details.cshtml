@@ -43,7 +43,7 @@
                         {
                             <li style="display: flex; gap: 1.5rem; border-bottom: 1px dashed #ddd; padding-bottom: 1.5rem;">
                                 <div style="flex-shrink: 0;">
-                                    <img src="@item.Product.ImageUrl" alt="@item.Product.Name" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;" />
+                                    <img src="@(string.IsNullOrEmpty(item.Product.ImageUrl) ? ImageManager.GetImage("FALLBACK_GENERAL_IMAGE") : item.Product.ImageUrl)" alt="@item.Product.Name" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;" />
                                 </div>
                                 <div style="flex-grow: 1;">
                                     <h4 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading);">@item.Product.Name</h4>

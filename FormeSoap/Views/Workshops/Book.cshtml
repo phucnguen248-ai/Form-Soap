@@ -24,7 +24,7 @@
         <!-- Workshop Summary -->
         <div style="background: #fdfdfd; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
             <div style="flex: 0 0 150px;">
-                <img src="@(string.IsNullOrEmpty(session.Workshop.ImageUrl) ? "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=300&auto=format&fit=crop" : session.Workshop.ImageUrl)" alt="@session.Workshop.Name" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px;" />
+                <img src="@(string.IsNullOrEmpty(session.Workshop.ImageUrl) ? ImageManager.GetImage("FALLBACK_WORKSHOP_IMAGE") : session.Workshop.ImageUrl)" alt="@session.Workshop.Name" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px;" />
             </div>
             <div style="flex: 1; min-width: 250px;">
                 <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem; color: #333;">@session.Workshop.Name</h3>

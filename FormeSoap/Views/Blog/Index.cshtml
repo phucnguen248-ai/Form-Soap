@@ -6,7 +6,7 @@
 }
 
 <!-- Hero Section for Blog -->
-<section class="products-hero" style="background-image: url('https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=1200&auto=format&fit=crop');">
+<section class="products-hero" style="background-image: url('@ImageManager.GetImage("BLOG_HERO_BANNER")');">
     <div class="hero-overlay"></div>
     <div class="hero-content">
         <h1 class="hero-title" style="text-transform: uppercase;">GÓC CHIA SẺ</h1>
@@ -131,7 +131,7 @@
             {
                 <div class="blog-card">
                     <a asp-action="Details" asp-route-id="@item.Id" class="blog-img-wrapper">
-                        <img src="@(string.IsNullOrEmpty(item.ThumbnailUrl) ? "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=600&auto=format&fit=crop" : item.ThumbnailUrl)" alt="@item.Title">
+                        <img src="@(string.IsNullOrEmpty(item.ThumbnailUrl) ? ImageManager.GetImage("FALLBACK_BLOG_IMAGE") : item.ThumbnailUrl)" alt="@item.Title">
                     </a>
                     <div class="blog-date">@item.CreatedAt.ToString("dd/MM/yyyy")</div>
                     <a asp-action="Details" asp-route-id="@item.Id" class="blog-title">@item.Title</a>

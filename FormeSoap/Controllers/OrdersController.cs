@@ -81,5 +81,35 @@ namespace FormeSoap.Controllers
 
             return View(order);
         }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> Status(int id)
+        {
+            var order = await _context.Orders.FindAsync(id);
+            if (order == null) return NotFound();
+
+            if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                if (!User.IsInRole("Admin"))
+                {
+                    var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                    if (int.TryParse(userIdStr, out int userId) && order.UserId != userId)
+                    {
+                        return Unauthorized();
+                    }
+                }
+            }
+            else
+            {
+                var allowedGuestOrderId = HttpContext.Session.GetInt32("AllowedGuestOrderId");
+                if (allowedGuestOrderId != id)
+                {
+                    return Unauthorized();
+                }
+            }
+
+            return Json(new { status = order.Status, isPaid = order.IsPaid });
+        }
     }
 }

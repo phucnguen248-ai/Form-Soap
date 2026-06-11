@@ -1,0 +1,60 @@
+@model IEnumerable<FormeSoap.Models.Voucher>
+@{
+    ViewData["Title"] = "Quản lý Mã Giảm Giá";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <h2 style="font-family: var(--font-heading); margin: 0; color: var(--color-primary); border-bottom: 2px solid var(--color-primary); padding-bottom: 0.5rem;">Quản lý Voucher</h2>
+        <a asp-action="Create" class="btn-primary" style="padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 4px;">Thêm mới Voucher</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+        @foreach (var item in Model)
+        {
+            <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; justify-content: space-between; transition: var(--transition);" onmouseover="this.style.boxShadow='var(--shadow-hover)';" onmouseout="this.style.boxShadow='var(--shadow-soft)';">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                        <span style="font-size: 1.25rem; font-weight: 700; color: #2e7d32; background: #e8f5e9; padding: 0.2rem 0.6rem; border-radius: 4px; letter-spacing: 1px;">@item.Code</span>
+                        @if(item.IsActive) {
+                            <span style="font-size: 0.75rem; background: #e3f2fd; color: #1565c0; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: bold;">Hoạt động</span>
+                        } else {
+                            <span style="font-size: 0.75rem; background: #ffebee; color: #c62828; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: bold;">Ngừng HĐ</span>
+                        }
+                    </div>
+
+                    <h3 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading); color: var(--color-accent); font-size: 1.8rem;">
+                        @(item.DiscountType == FormeSoap.Models.DiscountType.FixedAmount ? item.DiscountValue.ToString("N0") + "đ" : item.DiscountValue.ToString("0.##") + "%") GIẢM
+                    </h3>
+                    
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--color-border);">
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 0.4rem;"><strong>Đơn tối thiểu:</strong> @item.MinOrderValue.ToString("N0")đ</p>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 0.4rem;"><strong>Từ:</strong> @item.StartDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 0.4rem;"><strong>Đến:</strong> @item.EndDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 1rem;">
+                            <strong>Dành cho User:</strong> @(item.IsAccountOnly ? "Có (Chỉ TV)" : "Không (Tất cả)") <br/>
+                            <strong>Đã dùng:</strong> @item.UserVouchers.Count lượt
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <a asp-action="Edit" asp-route-id="@item.Id" style="flex: 1; text-align: center; border: 1px solid var(--color-primary); color: var(--color-primary); padding: 0.6rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: all 0.3s;" onmouseover="this.style.background='var(--color-primary)'; this.style.color='white';" onmouseout="this.style.background='transparent'; this.style.color='var(--color-primary)';">Chỉnh sửa</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="flex: 1;" onsubmit="return confirm('Bạn có chắc chắn muốn xoá mã này không?');">
+                        <button type="submit" style="width: 100%; border: 1px solid #c62828; color: #c62828; background: transparent; padding: 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.95rem; font-weight: 500; transition: all 0.3s;" onmouseover="this.style.background='#c62828'; this.style.color='white';" onmouseout="this.style.background='transparent'; this.style.color='#c62828';">Xoá</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+    
+    @if (!Model.Any())
+    {
+        <div style="text-align: center; padding: 4rem 2rem; background: var(--color-surface); border-radius: var(--radius-md); border: 2px dashed var(--color-border); margin-top: 2rem;">
+            <i class="fa-solid fa-ticket" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem;"></i>
+            <h4 style="font-family: var(--font-heading); color: #666; margin-bottom: 0.5rem;">Chưa có mã giảm giá nào</h4>
+            <p style="color: #888;">Hãy tạo mã giảm giá đầu tiên để khuyến mãi cho khách hàng của bạn.</p>
+        </div>
+    }
+</div>
